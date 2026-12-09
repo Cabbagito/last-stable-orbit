@@ -1,5 +1,5 @@
 # The Codex: five sections and their pages. Layout from the UI canvas, page "Codex, pinned" (boards Cdx3*).
-# ALL TEXT IS DRAFT, from the Campaign Bible, for Peter to edit. Ves's history and "how she works" are placeholders.
+# ALL TEXT IS DRAFT, from the Campaign Bible, for Peter to edit. The five private briefs are still placeholders.
 #
 # Players see an entry only once the GM unlocks it (GM tab, Codex), for the whole crew. A block with `locked: true`
 # stays hidden until it's unlocked too, so a page grows. Presets list what's unlocked when they load (`codex:`).
@@ -102,7 +102,7 @@ entries:
   label: Crew · the face
   sub: A suave man of no particular age.
   art: {src: portraits/marlo.gif, kind: bust, pos: 50% 10%}
-  lead: He talks the way onto the executive decks. His debts are real, and the job comes with an offer to clear them.  # DRAFT
+  lead: He talks his way into places he shouldn't be. His debts are real, and the job comes with an offer to clear them.  # DRAFT
   blocks:
   - id: work
     h: How he works
@@ -256,7 +256,7 @@ entries:
   npc: scientist
   label: NPC · the analyst
   art: {src: portraits/scientist.gif, kind: bust, pos: 50% 10%}
-  lead: Works on deck 7, always in her room. Talks to her plots more than to people.
+  lead: Works on deck 7, and rarely leaves her room. Talks to her plots more than to people.
   see: [executive]
 - id: ahti  # DRAFT wording, from the bible's Other faces.
   sec: chars
@@ -329,7 +329,7 @@ entries:
   role: Gear
   label: Item · gear
   art: {src: icons/items/fob-watch.png, kind: icon}
-  lead: A wind-up fob watch, inherited, that keeps its own time whatever the station clocks say. There's a small ring engraved on the back. You've never known what it means.
+  lead: A wind-up fob watch, inherited, that keeps its own time whatever the station clocks say. You've never once let it run down.
   see: [lale]
 - id: sourdough-jar
   sec: items
@@ -735,7 +735,7 @@ entries:
   role: Spend it to bend a roll
   label: How to play
   art: {src: icons/vitals/entropy.png, kind: icon}
-  lead: You start each session with 2 and can hold 6. You earn 1 when you fail a roll, or when you surprise ISCO. Whether
+  lead: You start the game with 2 and can hold 6, and what you have carries over to the next session. You earn 1 when you fail a roll, or when you surprise ISCO. Whether
     you surprised it is Peter's call.
   rows_label: Spend it
   rows:

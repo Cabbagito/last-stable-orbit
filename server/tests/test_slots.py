@@ -297,16 +297,16 @@ async def flood(engine, clock):
 
 async def test_four_at_once_is_the_flood(engine, clock):
     await flood(engine, clock)
-    assert seat(engine, TALLY)["page"] == "flood" and seat(engine, TALLY)["payout"] == 200
-    assert seat(engine, MARLO)["payout"] == 300  # each their own lost x 10
-    assert credits(engine, "marlo") == 200 - 30 + 300
+    assert seat(engine, TALLY)["page"] == "flood" and seat(engine, TALLY)["payout"] == 400
+    assert seat(engine, MARLO)["payout"] == 400  # the jackpot, whatever each lost
+    assert credits(engine, "marlo") == 200 - 30 + 400
     assert card(engine, LALE)["out"] is True
 
 
 async def test_the_tv_plays_it_and_only_the_tv(engine, clock):
     await flood(engine, clock)
     f = view(engine, STAGE)["stage"]["flood"]
-    assert f["ends"] == f["at"] + 8 and sorted(f["paid"]) == [200, 200, 200, 300]
+    assert f["ends"] == f["at"] + 8 and f["paid"] == [400, 400, 400, 400]
     assert "slots/lit-a.png" in {a for a in referenced_assets(view(engine, STAGE))}
     for v in (GM, LALE, TALLY):
         assert "flood" not in view(engine, v)["stage"]
@@ -405,9 +405,9 @@ async def test_what_you_lost_never_leaves_the_server(engine):
 async def test_only_the_auditor_gets_the_real_numbers(engine):
     for v in (TALLY, MARLO):
         await ok(engine, v, "slots.sit", HERE)
-    assert seat(engine, TALLY)["audit"] == {"paid_back": [50, 110, 200, 1000], "window": 4.0}
+    assert seat(engine, TALLY)["audit"] == {"paid_back": [50, 110, 200], "jackpot": 400, "window": 4.0}
     assert seat(engine, MARLO)["audit"] is None
-    assert "1000" not in json.dumps(seat(engine, MARLO)["art"])
+    assert "jackpot" not in json.dumps(seat(engine, MARLO))
 
 
 async def test_the_art_is_only_served_to_who_needs_it(engine):

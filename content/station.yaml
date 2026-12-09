@@ -101,7 +101,7 @@ places:
     where: At the end of the Secure floor
     blurb: "His private vault, treated like a saint's shrine, with flowers and candles left at the door."
     lit: station/lit-vault.png
-    tags: [{x: 958, y: 144, text: Vault}]
+    tags: [{x: 958, y: 144, text: The Crypt}]
     chip: [988, 214]
     hots: [[958, 158, 54, 56]]
 

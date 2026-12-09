@@ -741,13 +741,14 @@ def _slots_intent(viewer: Viewer, state: GameState, content: Content, kind: str,
 
 def _slots_close(state: GameState, game, key: str, bank: SlotBank, now: float) -> Events:
     """The stand window is over: count who stood, and pay each their own lost x the rate. All the seats at once is the
-    flood."""
+    flood: every machine pays the jackpot, whatever was lost at it."""
     standing = sorted((x for x in bank.seats if x.page == "wait"), key=lambda x: x.unit)
-    paid = {x.char: rules.payback(x.lost, len(standing), game.paid_back) for x in standing}
+    flood = len(standing) == game.seats
+    paid = {x.char: game.jackpot if flood else rules.payback(x.lost, len(standing), game.paid_back) for x in standing}
     events: Events = []
     for char, amount in paid.items():
         events += _credits_changed(state, game.currency, char, amount)
-    return events + [("slots.paid", {"key": key, "paid": paid, "flood": len(standing) == game.seats, "at": now, "ends": now + game.flood_seconds})]
+    return events + [("slots.paid", {"key": key, "paid": paid, "flood": flood, "at": now, "ends": now + game.flood_seconds})]
 
 
 def _send_crew(state: GameState, content: Content, map_id: str) -> Events:

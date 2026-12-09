@@ -38,7 +38,7 @@
   gm_note: "Not on any map: add him when you want the bit. He walks into the bar with his bucket, goes to the slots, stretches for a second and pulls each one, and the coins flood out into the bucket. Dax: \"Same time next week, Djuro?\" Djuro: \"Oh, you know it, Dax!\" He never says how. If the crew already flooded the machines, he stops at the out-of-service signs with the empty bucket, and Dax says \"Sorry, Djuro.\""
 
 - id: steward
-  name: Mira  # DRAFT name, chosen 2026-11-09
+  name: Mira  # chosen 2026-11-09
   role: Patience steward
   group: Locals
   portrait: portraits/steward.gif
@@ -76,7 +76,7 @@
   gm_note: "The bootleg chrome: 200 a piece, and a God roll at install decides what it gives. Miro's brother, trained in the same shop, and the half of the sign taped to his cart reads & SATO. See Miro for the feud and what ends it."  # DRAFT, the Sato brothers, 2026-11-14
 
 - id: slot-regular
-  name: Rudi Fenn  # DRAFT name, chosen 2026-11-09
+  name: Rudi Fenn  # chosen 2026-11-09
   role: Resident
   group: Locals
   portrait: portraits/slot-regular.gif
@@ -807,7 +807,7 @@
   gm_note: "Part of Marlo's audience on the Patience."
 
 - id: head-of-security
-  name: Vera Lind  # DRAFT name, chosen 2026-11-09
+  name: Vera Lind  # chosen 2026-11-09
   role: Head of security, the Company
   group: Company guards
   portrait: portraits/head-of-security.gif

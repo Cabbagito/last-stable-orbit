@@ -762,7 +762,7 @@ def _slots_view(state: GameState, content: Content, viewer: Viewer) -> dict | No
                 "window": game.window,
                 "until": bank.until if x.page == "wait" else None,
                 "art": {k: url(v) for k, v in game.art.model_dump().items()},
-                "audit": {"paid_back": game.paid_back, "window": game.window} if x.char in game.audit else None,
+                "audit": {"paid_back": game.paid_back, "jackpot": game.jackpot, "window": game.window} if x.char in game.audit else None,
             }
     return None
 

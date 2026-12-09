@@ -266,8 +266,10 @@ function Machine({ seat, credits }: { seat: SlotView; credits: number }) {
             <div className="sl-rates">
               <span className="sl-dim">STANDING</span>
               {seat.audit.paid_back.map((_, i) => <span key={i}>{i + 1}</span>)}
+              <span>ALL</span>
               <span className="sl-dim">RATE</span>
               {seat.audit.paid_back.map((p, i) => <span key={i}>{rateLabel(p)}</span>)}
+              <span>{seat.audit.jackpot} CR</span>
             </div>
             <div className="sl-foot sl-end">
               <button type="button" className="sl-b" onClick={() => setAudit(false)}>EXIT</button>

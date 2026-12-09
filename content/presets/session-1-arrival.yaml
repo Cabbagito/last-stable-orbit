@@ -105,7 +105,7 @@ tokens:
   # the Bot bays: the two cleaners not out on the street, charging. Pads 3, 7, 11 and 13 are empty because those units are out.
   - {kind: npc, ref: cleaner-19, map: bots, at: [6.68, 12.4, 0]}
   - {kind: npc, ref: cleaner-23, map: bots, at: [10.1, 12.45, 0]}
-  - {kind: npc, ref: bolt-7, map: bots, at: [11.85, 12.5, 0], hidden: true}  # hidden, on the pad numbered 7
+  - {kind: npc, ref: bolt-7, map: promenade, at: [9.6, 1.2, 0], hidden: true}  # by day over the Dock 7 queue, timing it (by the bench under the 11:00 board; the gantry isn't drawn). He sleeps in the Bot bays
 inventory:  # DRAFT starting kit from the bible, for Peter to edit. Lale never carries a weapon.
   lale: [fob-watch, letter-lale, {item: credits, count: 140}]
   marlo: [stun-rings, letter-marlo, {item: credits, count: 140}]

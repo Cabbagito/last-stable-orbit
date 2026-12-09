@@ -974,7 +974,8 @@ class SlotsGame(Strict):
     currency: str
     window: float
     near_percent: int
-    paid_back: list[int]  # percent of what you lost, by how many stood at once
+    paid_back: list[int]  # percent of what you lost, by how many stood at once, short of every seat
+    jackpot: int  # the flood: what each machine pays when every seat stands at once
     flood_seconds: float
     near_line: str
     miss_lines: list[str]
@@ -984,8 +985,8 @@ class SlotsGame(Strict):
 
     @model_validator(mode="after")
     def _one_rate_per_seat(self) -> "SlotsGame":
-        if len(self.paid_back) != self.seats:
-            raise ValueError("slots: paid_back needs one rate per seat")
+        if len(self.paid_back) != self.seats - 1:
+            raise ValueError("slots: paid_back needs one rate for each count of standing short of every seat")
         return self
 
 

@@ -227,7 +227,7 @@ export interface SlotView {
   window: number // seconds of the stand window
   until: number | null // when it closes, on the server's clock
   art: Record<'lit_a' | 'lit_b' | 'dark' | 'crank_up' | 'crank_mid' | 'crank_down' | 'reel' | 'coin', string>
-  audit: { paid_back: number[]; window: number } | null // whoever can audit the machines
+  audit: { paid_back: number[]; jackpot: number; window: number } | null // whoever can audit the machines
 }
 
 /** The TV only: the flood, while it's on. */

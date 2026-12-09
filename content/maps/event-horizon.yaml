@@ -30,7 +30,7 @@ objects:  # things players can inspect, once the GM reveals them. DRAFT texts, f
     closeup: [878, 296]
     codex: mural
     text: >-
-      Old gold mosaic over the roped-off table: the founder and his daughter, under a black disc with an
+      Old gold mosaic over the roped-off table: the founder and a young woman, under a black disc with an
       orbit ring for a halo. No names.
   - id: slots
     name: Slot machines

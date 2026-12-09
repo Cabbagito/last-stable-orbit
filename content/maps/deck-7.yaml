@@ -56,7 +56,7 @@ objects:  # things players can inspect, once the GM reveals them. DRAFT texts, f
     text: "A hatch at the foot of a steel service tower, big enough for someone small."
 # What's where, from the Heist playground's floor notes. Only the GM sees these.
 pins:
-  - {k: "1", label: "Irena's room. She's always there", at: [3.17, 2.5, 0.83]}
+  - {k: "1", label: "Irena's room. She's almost always there (day one she's in the bar)", at: [3.17, 2.5, 0.83]}
   - {k: "2", label: "Plots, her hidden folder and the probe manual", at: [3.17, 0, 2.29]}
   - {k: "3", label: "Old maintenance door: the only unseen way into the closet, through her room", at: [6.87, 1.27, 0.61]}
   - {k: "4", label: "Power closet. Loop the cameras here: Tech, Savage, nobody knows", at: [7.63, 0.7, 1.19]}
