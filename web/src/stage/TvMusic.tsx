@@ -4,6 +4,9 @@ import type { RollSound } from '../roll/sound'
 import { useGame } from '../store/game'
 import { DeckMusic, volumeGain } from './music'
 
+/** The Sound deck slider as a gain: the music plays at it, and so do the films, the opening and the Burns on the TV. */
+export const useTvGain = () => useGame((s) => volumeGain(s.view?.stage.music?.volume ?? 10))
+
 /**
  * The Sound deck's music, on the TV: the track the GM picked, looping until another is picked. It steps aside while
  * something else has the TV's sound (a film, the opening, a Burn, a minigame) and comes back after; rolls, pads and

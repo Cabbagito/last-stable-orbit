@@ -3,6 +3,7 @@ import { serverClock } from '../net/clock'
 import { useGame } from '../store/game'
 import type { FilmView } from '../types'
 import { LaptopLoop, releaseVideo, useLingering } from './LaptopLoop'
+import { useTvGain } from './TvMusic'
 
 const DRIFT = 0.3 // seconds out of step before a playing film jumps back into step
 const TICK = 100 // ms; a timer, not animation frames, so a background tab keeps time too
@@ -38,6 +39,13 @@ export function FilmPlayer({ src, film, sound, hard = false, hold = false }: { s
   const ends = film?.ends ?? 0
   const preview = useGame((s) => s.preview)
   const open = !!useLingering(active ? src : null) // the <video> exists while the film plays and while it fades away
+  const gain = useTvGain()
+  const gainRef = useRef(gain)
+  gainRef.current = gain
+
+  useEffect(() => {
+    if (open && v.current) v.current.volume = gain // the slider moves a film that's playing too
+  }, [open, gain])
 
   useEffect(() => {
     if (!preview) fetchAhead(src)
@@ -95,6 +103,7 @@ export function FilmPlayer({ src, film, sound, hard = false, hold = false }: { s
       played = true
       if (Math.abs(el.currentTime - pos) > 0.1) el.currentTime = pos
       el.muted = !sound
+      el.volume = gainRef.current
       el.play()
         .catch(() => {
           // no sound without a click on this page yet: play it muted, and offer the sound

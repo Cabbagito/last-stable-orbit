@@ -7,6 +7,7 @@ import { useGame } from '../store/game'
 import type { OpeningView } from '../types'
 import { JoinCard } from './JoinCard'
 import { LaptopLoop, releaseVideo, useLingering } from './LaptopLoop'
+import { useTvGain } from './TvMusic'
 import { OpeningAudio, OpeningScreen, type OpeningTimes } from './opening_player'
 import { useAwake } from './useAwake'
 
@@ -31,14 +32,18 @@ export function TvOpening({ sound }: { sound: RollSound | null }) {
 
   const url = shown?.audio
   const ctx = sound?.context
+  const gain = useTvGain()
+  const gainRef = useRef(gain)
+  gainRef.current = gain
   useEffect(() => {
     if (!ctx || !url) return
-    const a = new OpeningAudio({ url, now: serverClock.now, ctx })
+    const a = new OpeningAudio({ url, now: serverClock.now, ctx, volume: gainRef.current })
     let live = true
     a.load()
       .then(() => {
         if (!live) return
         audio.current = a
+        setHeard(a)
         a.apply(latest.current)
       })
       .catch((e: Error) => {
@@ -51,6 +56,12 @@ export function TvOpening({ sound }: { sound: RollSound | null }) {
       a.out.disconnect()
     }
   }, [ctx, url])
+
+  const [heard, setHeard] = useState<OpeningAudio | null>(null)
+  useEffect(() => {
+    const a = audio.current
+    if (a && ctx) a.out.gain.setTargetAtTime(gain, ctx.currentTime, 0.05) // the slider moves the opening's sound while it plays
+  }, [gain, ctx, heard])
 
   const loopAt = opening?.loop_at
   const filmAt = opening?.film_at
