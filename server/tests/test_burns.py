@@ -125,10 +125,10 @@ async def test_a_burn_needs_two_entropy_and_a_quiet_screen(engine, clock):
     assert not ack["ok"] and "film is playing" in ack["error"]
 
 
-async def test_ves_can_just_vanish(engine):
-    assert not (await run(engine, VES, "burn.use", {"cut": "nope"}))["ok"]
-    assert (await run(engine, VES, "burn.use", {"cut": "quiet"}))["ok"]
-    assert project(engine.state, engine.content, STAGE)["stage"]["burn"]["src"] == "/assets/films/burns/gone-quiet.mp4"
+async def test_ves_has_one_burn_film(engine):
+    assert not (await run(engine, VES, "burn.use", {"cut": "quiet"}))["ok"]  # "Just vanish" is gone (Peter, 2026-12-09)
+    assert (await run(engine, VES, "burn.use", {}))["ok"]
+    assert project(engine.state, engine.content, STAGE)["stage"]["burn"]["src"] == "/assets/films/burns/gone.mp4"
 
 
 async def test_only_players_burn_their_own_and_the_gm_burns_for_anyone(engine):
@@ -142,14 +142,14 @@ async def test_only_players_burn_their_own_and_the_gm_burns_for_anyone(engine):
 
 def test_only_the_tv_has_the_burn_films_ready(engine):
     """Burns are public, like skills, but only the TV plays their films, so only it loads them ahead."""
-    films = {f"films/burns/{n}.mp4" for n in ("on-your-feet", "cheap-shot", "recount", "gone", "gone-quiet", "not-them")}
+    films = {f"films/burns/{n}.mp4" for n in ("on-your-feet", "cheap-shot", "recount", "gone", "not-them")}
     assert films <= referenced_assets(project(engine.state, engine.content, STAGE))
     for viewer in (VES, STAGE, GM):
         v = project(engine.state, engine.content, viewer)
         if viewer is not STAGE:
             assert not films & referenced_assets(v)
         assert crew(v, "tomo")["burn"]["react"] == "hurt" and crew(v, "tally")["burn"]["react"] == "roll"
-        assert [c["id"] for c in crew(v, "ves")["burn"]["cuts"]] == ["fight", "quiet"]
+        assert [c["id"] for c in crew(v, "ves")["burn"]["cuts"]] == ["fight"]
 
 
 # ---------------------------------------------------------------- downsides

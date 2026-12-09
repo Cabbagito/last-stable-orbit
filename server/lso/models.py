@@ -48,7 +48,7 @@ def _six_dice(v: dict[str, int]) -> dict[str, int]:
 
 
 class BurnCut(Strict):
-    """One of a Burn's films, with its sound baked in. Ves has two: in a fight, and just vanishing."""
+    """One of a Burn's films, with its sound baked in."""
 
     id: str
     label: str = ""  # how the sheet names it when there's a choice

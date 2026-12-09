@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { anchorOf, anchorStyle, type Anchor } from '../inspect/anchor'
 import { InspectBlock, InspectIcon, Inspector } from '../inspect/Inspector'
 import { ItemInspector } from '../inspect/ItemTip'
@@ -6,7 +6,7 @@ import { ring } from '../lib/ring'
 import { STAT_LOOK } from '../roll/stats'
 import { RingPortrait } from '../shell/RingPortrait'
 import { useGame } from '../store/game'
-import { BURN_COST, BurnCuts, BurnRow } from './BurnRow'
+import { BURN_COST, BurnRow } from './BurnRow'
 import { ItemRow } from './ItemRow'
 import { STATS, type CrewMember, type InvEntry } from '../types'
 
@@ -24,12 +24,6 @@ export function Sheet({ me, items }: { me: CrewMember; items: InvEntry[] }) {
   const openPick = useGame((s) => s.openPick)
   const dialog = useGame((s) => !!s.dialog)
   const [hover, setHover] = useState<Anchor | null>(null)
-  const [cut, setCut] = useState<string | null>(null)
-  // M8: in a fight, Ves's Burn goes back to its first cut, the one for a fight
-  const fighting = useGame((s) => !!s.view?.fights?.some((f) => f.fighters.some((x) => x.kind === 'crew' && x.ref === me.id)))
-  useEffect(() => {
-    if (fighting) setCut(null)
-  }, [fighting])
   const onHover = (key: string, el: HTMLElement) => setHover(anchorOf(key, el))
   const onLeave = (key: string) => setHover((h) => (h?.key === key ? null : h))
   return (
@@ -43,8 +37,7 @@ export function Sheet({ me, items }: { me: CrewMember; items: InvEntry[] }) {
       </div>
       {me.burn && (
         <div style={{ flex: 'none', display: 'flex', flexDirection: 'column', gap: 6 }}>
-          <BurnRow me={me} cut={cut} keyed={!dialog} tip={{ on: hover?.key === 'burn', enter: (el) => onHover('burn', el), leave: () => onLeave('burn') }} />
-          <BurnCuts me={me} cut={cut} onCut={setCut} />
+          <BurnRow me={me} cut={null} keyed={!dialog} tip={{ on: hover?.key === 'burn', enter: (el) => onHover('burn', el), leave: () => onLeave('burn') }} />
         </div>
       )}
       <section aria-label="Stats" className="r5-table" style={{ flex: 'none' }}>

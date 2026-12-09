@@ -37,7 +37,7 @@ export interface CrewMember {
   burn: BurnDef | null
 }
 
-/** One of a Burn's films. Ves has two: in a fight, and just vanishing. */
+/** One of a Burn's films. */
 export interface BurnCut {
   id: string
   label: string

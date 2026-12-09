@@ -139,22 +139,6 @@ export function BurnRow({ me, cut, tip, keyed = true }: { me: CrewMember; cut: s
   )
 }
 
-/** Ves's two cuts: the film with the slash, in a fight, and the quiet one, when she just vanishes. */
-export function BurnCuts({ me, cut, onCut }: { me: CrewMember; cut: string | null; onCut: (c: string) => void }) {
-  const cuts = me.burn?.cuts ?? []
-  if (cuts.length < 2) return null
-  const on = cut ?? cuts[0].id
-  return (
-    <div className="app-burncuts" role="group" aria-label={`Which ${me.burn!.name}`}>
-      {cuts.map((c) => (
-        <button key={c.id} type="button" className={on === c.id ? 'on' : ''} aria-pressed={on === c.id} onClick={() => onCut(c.id)}>
-          {c.label || c.id}
-        </button>
-      ))}
-    </div>
-  )
-}
-
 /**
  * When this Burn's moment comes: a public die landing (Recount), or one of the others losing health (Not them).
  * Returns when the pulse ends, in Date.now() ms, or 0.

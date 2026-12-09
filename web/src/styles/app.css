@@ -784,33 +784,6 @@ body {
     animation: none;
   }
 }
-.app-burncuts {
-  display: flex;
-  gap: 1px;
-  background: #1e2024;
-  box-shadow: 0 0 0 1px #1e2024;
-}
-.app-burncuts button {
-  flex: 1;
-  min-height: 30px;
-  background: #000;
-  border: 0;
-  color: #8a8e96;
-  font-family: 'Michroma', sans-serif;
-  font-size: 7.5px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-.app-burncuts button.on {
-  color: #fff;
-  background: #101114;
-  box-shadow: inset 0 -1px 0 var(--accent);
-}
-.app-burncuts button:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: -2px;
-}
 .app-rollburn {
   width: 240px;
 }

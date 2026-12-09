@@ -1903,13 +1903,6 @@ assets:
     bytes: 282086
     width: 1920
     height: 1080
-  - path: films/burns/gone-quiet.mp4
-    store: BURNS
-    asset_id: "f0b430c4dfa67901bfd0c3d60b7423d8"
-    sha256: "44a02c3990ccfb2ea1f20ab901e9f7a8ed284478a7e2bcabfc6668b146f12fde"
-    bytes: 226279
-    width: 1920
-    height: 1080
   - path: films/burns/not-them.mp4
     store: BURNS
     asset_id: "bc01677bcb13ae38167d2571ef5f5faa"
