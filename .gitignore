@@ -7,3 +7,4 @@ web/tsconfig.tsbuildinfo
 server/.venv/
 __pycache__/
 .pytest_cache/
+backups/
