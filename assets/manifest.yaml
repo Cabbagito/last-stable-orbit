@@ -2533,6 +2533,20 @@ assets:
     bytes: 12735
     width: 1800
     height: 1080
+  - path: portraits/cleaner-2.gif  # generated from portraits/cleaner-19.gif by scripts/cleaner_plates.py
+    store: PORTRAITS
+    asset_id: ""
+    sha256: "a458c4e1707b55fbd8ab6d4807bbb8b1ca1665cfdac7c5d5bb5e9a6d223e1325"
+    bytes: 11706
+    width: 96
+    height: 96
+  - path: portraits/cleaner-5.gif  # generated from portraits/cleaner-23.gif by scripts/cleaner_plates.py
+    store: PORTRAITS
+    asset_id: ""
+    sha256: "754f75e0578f5838f664bcc9bdaf93a61541bde3f4b60e61af931f238c2710f7"
+    bytes: 11942
+    width: 96
+    height: 96
   - path: portraits/djuro.gif  # generated from portraits/resident-shopkeeper.gif by scripts/djuro_portrait.py
     store: PORTRAITS
     asset_id: ""

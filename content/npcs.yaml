@@ -397,11 +397,11 @@
   gm_note: ISCO's eyes and hands below the line.
 
 - id: cleaner-19
-  name: Unit 19
+  name: Unit 2  # id kept from when it was Unit 19, for saved games; plate repainted (scripts/cleaner_plates.py)
   role: Cleaner, ISCO
   group: ISCO
   machine: true
-  portrait: portraits/cleaner-19.gif
+  portrait: portraits/cleaner-2.gif
   color: "#c9bcff"
   stats: {body: 6, reflex: 8, tech: 12, intel: 6, cool: 20, empathy: 4}
   health: 2  # DRAFT for Peter
@@ -410,11 +410,11 @@
   gm_note: ISCO's eyes and hands below the line.
 
 - id: cleaner-23
-  name: Unit 23
+  name: Unit 5  # id kept from when it was Unit 23, for saved games; plate repainted (scripts/cleaner_plates.py)
   role: Cleaner, ISCO
   group: ISCO
   machine: true
-  portrait: portraits/cleaner-23.gif
+  portrait: portraits/cleaner-5.gif
   color: "#c9bcff"
   stats: {body: 6, reflex: 8, tech: 12, intel: 6, cool: 20, empathy: 4}
   health: 2  # DRAFT for Peter
