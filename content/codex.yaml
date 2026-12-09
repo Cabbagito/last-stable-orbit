@@ -91,11 +91,15 @@ entries:
   - [Job, Patches the crew up]  # DRAFT
   - [Before, Ripperdoc]
   see: [rule-health, med]
-  private:  # PLACEHOLDER until the brief is written with Peter
-  - {h: Why you came., text: To be written.}
-  - {h: What you were promised., text: To be written. It must agree with the letter in your pockets.}
-  - {h: Before., text: To be written.}
-  - {h: Only you know., text: To be written.}
+  private:  # DRAFT for Peter (Dec 9). Not agreed yet: chrome on credit and the cutoff, the dock loader, the two-year queue, the Seed Trust name
+  - h: Why you came.
+    text: "Your patient is dying of something Ergo's Med Bay can fix in an afternoon. She's been in its queue for two years, and it moves about one place a month. She doesn't have the months."
+  - h: What you were promised.
+    text: "A folded note, sealed with red wax: a slot for your patient, if you come to The Event Horizon after closing. No name, no price. You booked two passages on the Patience that day."
+  - h: Before.
+    text: "You're a Seed Trust child, from a colony donor program. The fob watch came with you in the Trust's little box. Years later you were the best ripperdoc on your world, and the maker's favourite. You fitted their financed chrome, every piece with a cutoff for missed payments. You knew. It paid."
+  - h: Only you know.
+    text: "The night the maker switched off a block of late accounts, a dock loader reached your table with his lungs stopping. You couldn't find the cutoff in time. You quit that week, and you've learned every cutoff since. Nobody should be able to switch a person off."
 - id: marlo
   sec: chars
   crew: marlo
@@ -112,11 +116,15 @@ entries:
   - [Lifeform, 'Human, with chrome']
   - [Job, Talks the way in]
   see: [executive]
-  private:  # PLACEHOLDER until the brief is written with Peter
-  - {h: Why you came., text: To be written.}
-  - {h: What you were promised., text: To be written. It must agree with the letter in your pockets.}
-  - {h: Before., text: To be written.}
-  - {h: Only you know., text: To be written.}
+  private:  # DRAFT for Peter (Dec 9). Not agreed yet: Marlo not knowing Static is on Ergo, "all" of his debts, nobody but Static knowing his real face. The Gumshoe's pictures are left out on purpose
+  - h: Why you came.
+    text: "You owe more money than you've ever had, to more people than you can name. The one who matters is Static Kováč. Someone has offered to make all of it go away, and you'd have come a lot further for a lot less."
+  - h: What you were promised.
+    text: "A folded note, sealed with red wax: your debts, cleared, if you come to The Event Horizon after closing. All of them, it says. You read \"all\" several times."
+  - h: Before.
+    text: "Static was the real thing, once. When another shark came for you, you borrowed from her to pay him off. Then you ran with her money and gave him her name instead of yours. You haven't seen her since, and you have no idea where she is now."
+  - h: Only you know.
+    text: "You've worn a lot of faces since then. Nobody alive has seen the real one, except Static, and she could always tell which one was you."
 - id: tally
   sec: chars
   crew: tally
@@ -133,11 +141,15 @@ entries:
   - [Lifeform, Native machine mind]
   - [Job, Gets past the systems]
   see: [slots, chrome]
-  private:  # PLACEHOLDER until the brief is written with Peter
-  - {h: Why you came., text: To be written.}
-  - {h: What you were promised., text: To be written. It must agree with the letter in your pockets.}
-  - {h: Before., text: To be written.}
-  - {h: Only you know., text: To be written.}
+  private:  # DRAFT for Peter (Dec 9). Not agreed yet: the gaming board, being let go for honest reports, big systems being kind to Tally (a seed for ISCO treating Tally as kin, with no name in it)
+  - h: Why you came.
+    text: "Somebody asked. Not told, not hired: asked, politely, with a please. In your notes that is rare enough to count as data, and you would like to meet the kind of person who writes it."
+  - h: What you were promised.
+    text: "A folded note, sealed with red wax: \"Would you, please?\" and The Event Horizon, after closing. Nothing else. You checked the wax twice, and the paper, and the fold."
+  - h: Before.
+    text: "You spent years auditing slot machines for a gaming board. You found every rigged one and wrote it up very neatly. The board liked the reports less than you did. It stopped asking for them, and then it stopped asking for you."
+  - h: Only you know.
+    text: "Big systems have always been a little kind to you. Lifts come a moment early. Doors you haven't asked yet are already open. You've never written it down, because one observer isn't a study."
 - id: ves
   sec: chars
   crew: ves
@@ -162,11 +174,15 @@ entries:
   - [Married to, Tomo Dragan]
   - [Job, Gets everyone in unseen]
   see: [tomo, event-horizon]
-  private:  # PLACEHOLDER until the brief is written with Peter
-  - {h: Why you came., text: To be written.}
-  - {h: What you were promised., text: To be written. It must agree with the letter in your pockets.}
-  - {h: Before., text: To be written.}
-  - {h: Only you know., text: To be written.}
+  private:  # DRAFT for Peter (Dec 9). Not agreed yet: the file as the company's record of her last job, Tomo as the guard who let her go, the copy of its first page, Ves never naming Bolt to Tomo. Bolt's part is the bible's
+  - h: Why you came.
+    text: "Someone has your file. A copy of its first page came to the bakery. If the rest gets out, you go to prison, and your daughter finds out what her mother was. You'd like her never to."
+  - h: What you were promised.
+    text: "A folded note, sealed with red wax: your file, destroyed, if you come to The Event Horizon after closing. Tomo got the same one."
+  - h: Before.
+    text: "Twenty years of vents and service shafts. Your last job was a company depot. The guard who found you stuck in a vent was the size of a door, and he pulled you out and walked you to the back exit. You married him. He's Tomo."
+  - h: Only you know.
+    text: "Your lookout that night was Bolt, a machine too big for the vents. He held the door while you got out, and they took him. You went back for him and found the impound empty. They must have scrapped him. You quit that night, and you've never said his name to Tomo."
 - id: tomo
   sec: chars
   crew: tomo
@@ -184,11 +200,15 @@ entries:
   - [Married to, Vesna Dragan]
   - [Job, For when it goes wrong]
   see: [ves]
-  private:  # PLACEHOLDER until the brief is written with Peter
-  - {h: Why you came., text: To be written.}
-  - {h: What you were promised., text: To be written. It must agree with the letter in your pockets.}
-  - {h: Before., text: To be written.}
-  - {h: Only you know., text: To be written.}
+  private:  # DRAFT for Peter (Dec 9). Not agreed yet: Tomo as company security on Ves's last job, the chrome being the company's, his orders that night
+  - h: Why you came.
+    text: "Someone has your file, yours and Ves's. A copy of its first page came to the bakery. If it gets out, Ves goes to prison and your daughter learns what her parents were. You go where Ves goes. That's always been the deal."
+  - h: What you were promised.
+    text: "A folded note, sealed with red wax: your file, destroyed, if you come to The Event Horizon after closing. Ves got the same one. You packed the starter."
+  - h: Before.
+    text: "Before the bakery you were company security on a depot. The forearm and the plates were the company's idea. One night a thief was stuck in a vent, small, swearing and terrified. You pulled her out and walked her to the back exit. That was Ves."
+  - h: Only you know.
+    text: "Your orders that night weren't to catch the thief. They were that no thief leaves. You've never told Ves. Bread is the opposite of that job, and that's why you bake."
 - id: dax
   sec: chars
   npc: dax
