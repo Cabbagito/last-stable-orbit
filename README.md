@@ -22,7 +22,9 @@ Open http://localhost:8070 and click a character (on a touch screen the first ta
 | `make logs` | follow the server log |
 | `make dev` | hot-reloading setup: web on http://localhost:5173, API on :8071 |
 | `make test` | server tests (uv) and web tests (in Docker) |
-| `make reset-world` | wipe the saved game; it reloads the default preset |
+| `make reset-world` | wipe the saved game (after backing it up); it reloads the default preset |
+| `make backup` | copy the saved game to `backups/`, safe while the game runs (`make up` does it first too) |
+| `make restore FILE=backups/<file>` | put a backup back: backs up the current save, then restarts the app |
 
 The GM can also load a preset from the GM tab's Acts page (Act 1 at the bar, or the bar after hours), which resets positions, moods, vitals and inventories without wiping anything.
 
@@ -37,7 +39,7 @@ Code and content hot-reload, and your real save is never touched. The GM tab gai
 
 ## Hosting it at the table
 
-Players join the wifi and open one short URL. Nobody needs an IP address or an app. On parker (the NixOS desktop) it runs from this checkout, and `system/lso.nix` in the parker repo gives it the name `parker.local` and brings it up on every boot. To update it: `git pull && make up`.
+Players join the wifi and open one short URL. For running a session live (backups, reading the state, what's safe to change mid-game), see `docs/live-session.md`. Nobody needs an IP address or an app. On parker (the NixOS desktop) it runs from this checkout, and `system/lso.nix` in the parker repo gives it the name `parker.local` and brings it up on every boot. To update it: `git pull && make up`.
 
 Add these to `.env`, then `make up`:
 
