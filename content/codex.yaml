@@ -1,5 +1,5 @@
 # The Codex: five sections and their pages. Layout from the UI canvas, page "Codex, pinned" (boards Cdx3*).
-# ALL TEXT IS DRAFT, from the Campaign Bible, for Peter to edit. The five private briefs are still placeholders.
+# ALL TEXT IS DRAFT, from the Campaign Bible, for Peter to edit. The five private briefs are agreed (Dec 11).
 #
 # Players see an entry only once the GM unlocks it (GM tab, Codex), for the whole crew. A block with `locked: true`
 # stays hidden until it's unlocked too, so a page grows. Presets list what's unlocked when they load (`codex:`).
@@ -91,7 +91,7 @@ entries:
   - [Job, Patches the crew up]  # DRAFT
   - [Before, Ripperdoc]
   see: [rule-health, med]
-  private:  # DRAFT for Peter (Dec 9). Not agreed yet: chrome on credit and the cutoff, the dock loader, the two-year queue, the Seed Trust name
+  private:  # Agreed with Peter (Dec 11)
   - h: Why you came.
     text: "Your patient is dying of something Ergo's Med Bay can fix in an afternoon. She's been in its queue for two years, and it moves about one place a month. She doesn't have the months."
   - h: What you were promised.
@@ -108,6 +108,9 @@ entries:
   art: {src: portraits/marlo.gif, kind: bust, pos: 50% 10%}
   lead: He talks his way into places he shouldn't be. His debts are real, and the job comes with an offer to clear them.  # DRAFT
   blocks:
+  - id: history
+    h: History
+    text: "Marlo has a good suit, a better smile, and a slightly different face on every world. He sells things that don't exist to people who should know better, and he's usually gone before they find out. His debts are real, and he has been one world ahead of them for years."  # DRAFT
   - id: work
     h: How he works
     text: He knows a man who knows you, or sounds like he does. Give him a minute of someone talking and he can sound like
@@ -116,7 +119,7 @@ entries:
   - [Lifeform, 'Human, with chrome']
   - [Job, Talks the way in]
   see: [executive]
-  private:  # DRAFT for Peter (Dec 9). Not agreed yet: Marlo not knowing Static is on Ergo, "all" of his debts, nobody but Static knowing his real face. The Gumshoe's pictures are left out on purpose
+  private:  # Agreed with Peter (Dec 11)
   - h: Why you came.
     text: "You owe more money than you've ever had, to more people than you can name. The one who matters is Static Kováč. Someone has offered to make all of it go away, and you'd have come a lot further for a lot less."
   - h: What you were promised.
@@ -133,6 +136,9 @@ entries:
   art: {src: portraits/tally.gif, kind: bust, pos: 50% 10%}
   lead: Used to audit slot machines. Sweet and literal, and keeps a notebook of human behaviour. The fixer asked nicely.
   blocks:
+  - id: history
+    h: History
+    text: "Tally spent years auditing slot machines, and came away liking the machines more than the people playing them. Tally can spot a rigged game from across a room, and says so out loud at the worst possible moment."  # DRAFT
   - id: work
     h: How Tally works
     text: Machines talk to Tally like dogs to a favourite neighbour. A port for anything, tool fingers to take it apart, and
@@ -141,7 +147,7 @@ entries:
   - [Lifeform, Native machine mind]
   - [Job, Gets past the systems]
   see: [slots, chrome]
-  private:  # DRAFT for Peter (Dec 9). Not agreed yet: the gaming board, being let go for honest reports, big systems being kind to Tally (a seed for ISCO treating Tally as kin, with no name in it)
+  private:  # Agreed with Peter (Dec 11)
   - h: Why you came.
     text: "Somebody asked. Not told, not hired: asked, politely, with a please. In your notes that is rare enough to count as data, and you would like to meet the kind of person who writes it."
   - h: What you were promised.
@@ -174,7 +180,7 @@ entries:
   - [Married to, Tomo Dragan]
   - [Job, Gets everyone in unseen]
   see: [tomo, event-horizon]
-  private:  # DRAFT for Peter (Dec 9). Not agreed yet: the file as the company's record of her last job, Tomo as the guard who let her go, the copy of its first page, Ves never naming Bolt to Tomo. Bolt's part is the bible's
+  private:  # Agreed with Peter (Dec 11)
   - h: Why you came.
     text: "Someone has your file. A copy of its first page came to the bakery. If the rest gets out, you go to prison, and your daughter finds out what her mother was. You'd like her never to."
   - h: What you were promised.
@@ -191,6 +197,9 @@ entries:
   art: {src: portraits/tomo.gif, kind: bust, pos: 50% 10%}
   lead: Enormous, and cries at weddings. He's here for when it goes wrong, and he would rather feed you than hit you.
   blocks:
+  - id: history
+    h: History
+    text: "Tomo bakes bread on a mining moon, with the same sourdough starter he has carried through every move. The steel forearm and the plates under his skin come from a working life before the bakery that he'd rather not describe. Being married to Ves mostly means going where she goes."  # DRAFT
   - id: work
     h: How he works
     text: He frightens people by being huge and sorry about it, and earns their trust with bread. When it goes wrong, the
@@ -200,7 +209,7 @@ entries:
   - [Married to, Vesna Dragan]
   - [Job, For when it goes wrong]
   see: [ves]
-  private:  # DRAFT for Peter (Dec 9). Not agreed yet: Tomo as company security on Ves's last job, the chrome being the company's, his orders that night
+  private:  # Agreed with Peter (Dec 11)
   - h: Why you came.
     text: "Someone has your file, yours and Ves's. A copy of its first page came to the bakery. If it gets out, Ves goes to prison and your daughter learns what her parents were. You go where Ves goes. That's always been the deal."
   - h: What you were promised.
