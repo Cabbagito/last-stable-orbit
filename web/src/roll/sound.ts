@@ -7,6 +7,8 @@ type Wave = OscillatorType
 export class RollSound {
   private ac: AudioContext | null = null
   private out: AudioNode | null = null
+  private master: GainNode | null = null
+  private gain = 1
   private noise: AudioBuffer | null = null
 
   /** The context the start click unlocked: the opening plays through it too. */
@@ -24,10 +26,20 @@ export class RollSound {
     for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1
     this.noise = n
     const comp = ac.createDynamicsCompressor()
-    comp.connect(ac.destination)
+    const master = ac.createGain()
+    master.gain.value = this.gain
+    comp.connect(master)
+    master.connect(ac.destination)
     this.out = comp
+    this.master = master
     this.ac = ac
     void ac.resume()
+  }
+
+  /** The Sound deck slider, as a gain: rolls, pads, flares and the sounds that play by themselves all go through it. */
+  volume(g: number) {
+    this.gain = g
+    if (this.ac && this.master) this.master.gain.setTargetAtTime(g, this.ac.currentTime, 0.05)
   }
 
   close() {

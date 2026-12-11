@@ -3,6 +3,7 @@ import { serverClock } from '../net/clock'
 import type { RollSound } from '../roll/sound'
 import { useGame } from '../store/game'
 import { soundsToPlay } from './soundsToPlay'
+import { useTvGain } from './TvMusic'
 
 /**
  * The Sound deck's pads and flares, and the sounds that play by themselves, on the TV. Every clip is fetched and
@@ -14,6 +15,8 @@ export function TvSounds({ sound }: { sound: RollSound | null }) {
   const decoded = useRef(new Map<string, Promise<AudioBuffer | null>>())
   const since = useRef(serverClock.now() / 1000)
   const done = useRef(new Set<string>())
+  const gain = useTvGain()
+  useEffect(() => sound?.volume(gain), [sound, gain]) // the slider: the rolls go through the same sound, so they follow it too
 
   useEffect(() => {
     if (!sound) {

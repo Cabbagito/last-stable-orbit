@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties }
 import { serverClock } from '../net/clock'
 import type { RollSound } from '../roll/sound'
 import { TvAudio } from '../stage/music'
+import { useTvGain } from '../stage/TvMusic'
 import { useGame } from '../store/game'
 import type { RaceTvView } from '../types'
 import { drawRace, VH, VW } from './draw'
@@ -58,6 +59,8 @@ export function TvRace({ sound }: { sound: RollSound | null }) {
   const [shown, setShown] = useState<Shown | null>(null)
   const ac = sound?.context ?? null
   const audio = useMemo(() => (ac ? new TvAudio(ac) : null), [ac])
+  const gain = useTvGain()
+  useEffect(() => audio?.volume(gain), [audio, gain]) // the Sound deck slider is the TV's volume
   const ear = useRef<{ id: string; race: Race; lines: number; pops: WeakSet<object>; song: string; phase: Phase | ''; quiet: number; fresh: boolean } | null>(null)
   // the race: built from the seed and the grid, again whenever the grid changes before the lights (a bot gets dressed)
   const key = v ? JSON.stringify([v.id, v.seed, v.laps, v.final, v.entries]) : ''

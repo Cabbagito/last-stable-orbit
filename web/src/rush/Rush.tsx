@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperti
 import { serverClock } from '../net/clock'
 import type { RollSound } from '../roll/sound'
 import { TvAudio } from '../stage/music'
+import { useTvGain } from '../stage/TvMusic'
 import { send, useGame } from '../store/game'
 import type { RushView } from '../types'
 import { ids, ms, simulate, type RushBowl, type RushServe, type Shift, type Ticket } from './sim'
@@ -215,6 +216,8 @@ export function TvRush({ sound }: { sound: RollSound | null }) {
   const now = r ? shiftNow(r, [], r.start) : null
   const ac = sound?.context ?? null
   const audio = useMemo(() => (ac ? new TvAudio(ac) : null), [ac])
+  const gain = useTvGain()
+  useEffect(() => audio?.volume(gain), [audio, gain]) // the Sound deck slider is the TV's volume
   const heard = useRef<{ id: string; keys: Set<string> } | null>(null)
   const song = useRef<string | null>(null)
 

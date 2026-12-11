@@ -4,7 +4,8 @@ import type { RollSound } from '../roll/sound'
 import { useGame } from '../store/game'
 import { DeckMusic, volumeGain } from './music'
 
-/** The Sound deck slider as a gain: the music plays at it, and so do the films, the opening and the Burns on the TV. */
+/** The Sound deck slider as a gain: the TV's volume. Everything it plays follows it: the music, films, the opening,
+ * Burns, rolls, pads, flares, the sounds that play by themselves, and the minigames. */
 export const useTvGain = () => useGame((s) => volumeGain(s.view?.stage.music?.volume ?? 10))
 
 /**

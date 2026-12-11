@@ -6,9 +6,17 @@ export class TvAudio {
   private bufs = new Map<string, Promise<AudioBuffer | null>>()
   private song: { src: string; node: AudioBufferSourceNode | null; gain: GainNode } | null = null
   private ac: AudioContext
+  private out: GainNode
 
   constructor(ac: AudioContext) {
     this.ac = ac
+    this.out = ac.createGain()
+    this.out.connect(ac.destination)
+  }
+
+  /** The Sound deck slider, as a gain, over everything this plays (a minigame's effects and its song). */
+  volume(g: number) {
+    this.out.gain.setTargetAtTime(g, this.ac.currentTime, 0.05)
   }
 
   /** Fetch and decode ahead, so it plays the moment it's asked for. */
@@ -38,7 +46,7 @@ export class TvAudio {
       s.buffer = buf
       g.gain.value = volume
       s.connect(g)
-      g.connect(this.ac.destination)
+      g.connect(this.out)
       s.start(this.ac.currentTime + Math.max(0, delay - late))
     })
   }
@@ -48,7 +56,7 @@ export class TvAudio {
     this.stop()
     const gain = this.ac.createGain()
     gain.gain.value = volume
-    gain.connect(this.ac.destination)
+    gain.connect(this.out)
     const song: { src: string; node: AudioBufferSourceNode | null; gain: GainNode } = { src, node: null, gain }
     this.song = song
     void this.load(src).then((buf) => {

@@ -54,6 +54,9 @@ auto:
   arrive: sounds/auto/arrive.mp3 # the crew arrive somewhere: it lands as the new map comes up
 
 # The pads: each heading is a tab, and B then two digits plays one (the tab's digit, then the sound's).
+# Levels: as the TV plays them (through the rolls' compressor) the pads, flares and automatic sounds peak around
+# -9 to -14 LUFS momentary. The Droid, Heist and Bits files were 5 to 9 dB above that and were brought down on
+# 2026-12-12; regenerating them from the Project's sfx scripts would bring that back.
 pads:
   - id: fight
     name: Fight
