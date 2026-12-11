@@ -373,6 +373,12 @@ export interface RunStepView {
   ref: string
 }
 
+/** GM › Notes: one group of an act's don't-forget list (content/runsheet.yaml, `notes:`). */
+export interface RunNotesView {
+  title: string
+  lines: { name: string; at: string | null; text: string }[]
+}
+
 /** The join card: only the TV and the GM get it, and only when the server has one. */
 export interface JoinView {
   show: boolean // on the TV
@@ -426,7 +432,7 @@ export interface StageView {
   film: FilmView | null
   opening?: OpeningView | null // the TV and the GM
   opening_film?: { name: string; sub: string; still: string; length: number } // GM only
-  run?: { acts: { act: string; steps: RunStepView[] }[]; at: string | null } // GM only: the Run sheet, and the row last pressed
+  run?: { acts: { act: string; steps: RunStepView[]; notes: RunNotesView[] }[]; at: string | null } // GM only: the Run sheet with each act's don't-forget list, and the row last pressed
   held?: { loop: string; still: string; rolling?: boolean } // a player only: the opening is on. Their own Codex page, then once Play is pressed (rolling) the waiting loop
   burn: BurnView | null
   npc_burn?: NpcBurnView // the GM and the TV only: an NPC's Burn playing now

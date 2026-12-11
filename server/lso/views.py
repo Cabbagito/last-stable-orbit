@@ -547,7 +547,15 @@ def _stage_view(state: GameState, content: Content, viewer: Viewer, online: froz
         ]
         # the Run page: every film and scene in play order, and the row the GM last pressed
         out["run"] = {
-            "acts": [{"act": a.act, "steps": [{"id": x.id, "kind": "film" if x.film else "scene", "ref": x.film or x.scene} for x in a.steps]} for a in content.runsheet],
+            "acts": [
+                {
+                    "act": a.act,
+                    "steps": [{"id": x.id, "kind": "film" if x.film else "scene", "ref": x.film or x.scene} for x in a.steps],
+                    # GM › Notes: the act's don't-forget list
+                    "notes": [{"title": g.title, "lines": [{"name": n.name, "at": n.at, "text": n.text} for n in g.lines]} for g in a.notes],
+                }
+                for a in content.runsheet
+            ],
             "at": st.run_at,
         }
         deck = content.deck  # the Sound deck: names only, the files are the TV's

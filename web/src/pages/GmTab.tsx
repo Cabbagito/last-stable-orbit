@@ -4,6 +4,7 @@ import { CodexSection } from '../gm/CodexSection'
 import { StationButtons, liveSwitches, pressSwitch, switchLabel } from '../gm/MoodBar'
 import { crewFaces, isFar, moodArt } from '../gm/mapTiles'
 import { ENTROPY_CAP, Eye, GIVE_COUNTED, HEALTH_CAP, Pocket, Step, byShelf, itemAria, onShelf } from '../gm/parts'
+import { NotesSection } from '../gm/NotesSection'
 import { ChromeMenu } from '../gm/Pickers'
 import { SendCrew } from '../gm/SendCrew'
 import { RunSection } from '../gm/RunSection'
@@ -14,11 +15,12 @@ import { RingPortrait } from '../shell/RingPortrait'
 import { gmRun, useGame } from '../store/game'
 import type { CrewMember, InvEntry, Item, MapView, View } from '../types'
 
-type Section = 'pockets' | 'run' | 'maps' | 'codex' | 'bench' | 'seats'
+type Section = 'pockets' | 'run' | 'notes' | 'maps' | 'codex' | 'bench' | 'seats'
 
 const SECTIONS: [Section, string][] = [
   ['pockets', 'Pockets'],
   ['run', 'Run'],
+  ['notes', 'Notes'],
   ['maps', 'Maps'],
   ['codex', 'Codex'],
 ]
@@ -43,7 +45,7 @@ function useSection(all: [Section, string][]): Section {
   return section
 }
 
-/** The GM tab: what you do between scenes, five short pages (and in the sandbox, the Bench). */
+/** The GM tab: what you do between scenes, a few short pages (and in the sandbox, the Bench). */
 export function GmTab() {
   const view = useGame((s) => s.view)
   const gmError = useGame((s) => s.gmError)
@@ -72,6 +74,7 @@ export function GmTab() {
       <div className="gx-body">
         {section === 'pockets' && <PocketsSection view={view} onView={setViewAs} />}
         {section === 'run' && <RunSection view={view} />}
+        {section === 'notes' && <NotesSection view={view} />}
         {section === 'maps' && <MapsSection view={view} />}
         {section === 'codex' && <CodexSection view={view} />}
         {section === 'bench' && view.bench && <Bench view={view} bench={view.bench} />}
