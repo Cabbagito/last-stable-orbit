@@ -306,6 +306,27 @@
   shelf: clues
   text: A clipboard with tonight's shifts on it. It tells you who is supposed to be where, and when they swap.
 
+# Irena's hidden folder (session 2, deck 7, her room). Optional; it sets up the vault message's "people who don't know
+# they've been sent". The five crew lines match their private briefs (agreed Dec 11). The Seed Trust line is hidden among
+# the others on purpose (Peter, Dec 11). The other lines, the years and the wording are DRAFT. Icon: the plain note for now.
+- id: irena-folder
+  name: Irena's folder
+  icon: icons/items/note.png
+  kind: note
+  shelf: clues
+  text: |-
+    A thick folder taped under a drawer, in Irena's small, tidy hand. Across the front: "Answers that did nothing. Then something."
+    23 years ago: a ruling that financed implants may carry a remote cutoff. Nine years later, a block switch-off on the same world. Three dead. A surgeon closes her practice.
+    21 years ago: a depot guard's report, "vent empty", is marked accurate. He resigns that week.
+    20 years ago: the company seals its file on one theft at that depot. Last year it is requested and copied, once.
+    14 years ago: a gaming board changes its revenue model. Three years later it lets its best machine auditor go.
+    12 years ago: small debts on six worlds are bought and resold until one buyer holds them all.
+    40 years ago: a retired liner is refitted and put back into service on a single route.
+    9 years ago: a probe is approved, funded and built, then confiscated on delivery. (Mine.)
+    8 years ago: Seed Trust archive, record 2,817 of 4,000, opened, read and closed. Nothing followed.
+    3 years ago: the cleaners are told to clean around anything unregistered.
+    At the bottom, underlined twice: "I filed this once. They promoted me."
+
 - id: complaint-letter
   name: Unsent complaint
   icon: icons/items/complaint-letter.png

@@ -102,6 +102,7 @@ fuel:
   chrome-part: {name: "SEALED CHROME PART", line: "FACTORY SEALED. THE BOT INSTALLS IT ANYWAY.", fx: fast2}
   exec-watch: {name: "EXECUTIVE'S WATCH", line: "THE BOT IS LATE FOR A BOARD MEETING.", fx: fast}
   shift-rota: {name: "SHIFT ROTA", line: "THE BOT CHECKS THE ROTA. IT IS NOT ON SHIFT.", fx: none}
+  irena-folder: {name: "IRENA'S FOLDER", line: "THE BOT READS IT. THE BOT FILES IT. THE BOT IS PROMOTED.", fx: fast}
   complaint-letter: {name: "UNSENT COMPLAINT", line: "THE BOT IS FURIOUS NOW. UNDERLINED IN RED.", fx: fast}
   survey-stack: {name: "STACK OF SURVEYS", line: "TEN OUT OF TEN, EVERY TIME. THE BOT IS CONTENT.", fx: slow}
   candle-stub: {name: "VIGIL CANDLE STUB", line: "ELEVEN MORE MINUTES OF LIGHT. INSIDE A BOT.", fx: chaos}
