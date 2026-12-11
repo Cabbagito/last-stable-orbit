@@ -15,6 +15,14 @@
   # GM › Notes: what not to forget in this act, to glance at in a quiet moment. Only the GM gets it.
   # Each line is name, at (where, optional) and text. Keep a line to one glance. DRAFT, for Peter to edit.
   notes:
+    # The tutorial, agreed with Peter on 2026-12-11: three scenes, not five rolls. The player says or does it first,
+    # Peter names the stat and the number after, then they roll.
+    - title: "On the Patience: say it first, number after"
+      lines:
+        - {name: Marlo, text: "\"You're mid-story and three passengers are hanging on it. Tell it.\" Then Cool, for how it lands."}
+        - {name: Tally, text: "\"You've logged this man for an hour. What are you writing about him?\" Then Intel. On a success: his voice changed twice, and it isn't his own."}
+        - {name: Lale, text: "Her patient, frightened by the docking: \"Have you been a doctor long?\" Then Empathy to calm her."}
+        - {name: Ves and Tomo, text: "PA: \"Docking in one minute. Please remain seated.\" She gives him the look. Tomo's distraction sets Ves's number for the four screws. The burner key."}
     - title: Side quests open today
       lines:
         - {name: Slots, at: the bar, text: "Rudi at his machine. All four standing at once floods, 400 each."}
