@@ -1295,9 +1295,23 @@ class RunStep(Strict):
         return f"film:{self.film}" if self.film else f"scene:{self.scene}"
 
 
+class RunNote(Strict):
+    """One line of the GM's Notes page: who or what, where, and the thing not to forget."""
+
+    name: str
+    at: str | None = None
+    text: str
+
+
+class RunNotes(Strict):
+    title: str
+    lines: list[RunNote] = Field(min_length=1)
+
+
 class RunAct(Strict):
     act: str
     steps: list[RunStep]
+    notes: list[RunNotes] = []  # GM › Notes: the act's don't-forget list. Only the GM ever receives it
 
 
 class StageState(Strict):

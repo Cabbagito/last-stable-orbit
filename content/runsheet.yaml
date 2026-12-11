@@ -2,6 +2,7 @@
 # "Round 4: run sheet"). A film is a cue's id from cutscenes.yaml, or `opening`. A scene is a preset's id.
 # The order is only a suggestion on the page: every row works at any time. To change it, move lines here.
 # A film that brings its scene (Welcome to the Vigil) has `then:` on its cue, and is one row.
+# `notes:` under an act is GM › Notes, that act's don't-forget list: groups of lines, text only, never sent to players.
 - act: "Act 1: The Pitch"
   steps:
     - {film: opening}
@@ -11,6 +12,36 @@
     - {film: lucan}
     - {scene: session-1}
     - {film: act-1}
+  # GM › Notes: what not to forget in this act, to glance at in a quiet moment. Only the GM gets it.
+  # Each line is name, at (where, optional) and text. Keep a line to one glance. DRAFT, for Peter to edit.
+  notes:
+    - title: Side quests open today
+      lines:
+        - {name: Slots, at: the bar, text: "Rudi at his machine. All four standing at once floods, 400 each."}
+        - {name: Bar fight, at: the bar, text: "The crane operator starts it. Helping Dax is a favour."}
+        - {name: Racing, at: "Bot bays, day only", text: "Lou Carrow. 150, then CSAT-1 for 300 and the Cup."}
+        - {name: Sarge's rush, at: the noodle stall, text: "Sergeant rank gets Vigil catering."}
+        - {name: The Gumshoe, at: the alley's mouth, text: "Jonah Pell. Can't be solved before day two."}
+        - {name: The Sato brothers, at: the Night Market, text: "Each has an errand against the other."}
+    - title: One thread per player
+      lines:
+        - {name: Lale, text: "The Med Bay, and the identical pulses."}
+        - {name: Marlo, text: "Static is hidden and yours to start. The Gumshoe's sketches."}
+        - {name: Tally, text: "The slots audit, and Rudi."}
+        - {name: Ves, text: "BOLT-7 on the gantry over the queue."}
+        - {name: Tomo, text: "The oven, and Sarge."}
+    - title: Hints to drop
+      lines:
+        - {name: Dax and Irena, text: "First into the bar hears \"tomorrow night, at the place\"."}
+        - {name: The clerk, text: "Knows too much about each of them."}
+        - {name: Unit 14, text: "Always near the crew's table."}
+        - {name: The alley, text: "\"Closed for cleaning.\""}
+        - {name: Happy residents, text: "All the same pulse."}
+    - title: In your pocket
+      lines:
+        - {name: CSAT-1, text: "When someone bad-mouths the station."}
+        - {name: Djuro, text: "And his bucket."}
+        - {name: The Vimak plush, text: "Yours to hand out."}
 - act: "Act 2: The Vigil"
   steps:
     - {film: vigil}

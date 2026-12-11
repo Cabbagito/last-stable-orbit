@@ -126,3 +126,19 @@ def test_viewing_as_tally_doesnt_put_tally_at_the_table(client, seat, app):
         assert not next(c for c in seats["crew"] if c["id"] == "tally")["online"]
         assert not seats["gm_online"]
         assert app.state.hub.online() == set()  # so the roll sweeper still sees Tally as away
+
+
+def test_the_notes_page_is_the_gms_alone(content, engine):
+    """GM › Notes: an act's don't-forget list rides on the Run sheet, and no player's or TV's view carries a word of it."""
+    act = next(a for a in content.runsheet if a.notes)
+    line = act.notes[0].lines[0]
+    gm = project(engine.state, content, GM)
+    sent = next(a for a in gm["stage"]["run"]["acts"] if a["act"] == act.act)["notes"]
+    assert sent[0]["title"] == act.notes[0].title
+    assert sent[0]["lines"][0] == {"name": line.name, "at": line.at, "text": line.text}
+    for viewer in (TALLY, Viewer("stage", "stage")):
+        out = json.dumps(project(engine.state, content, viewer))
+        assert "run" not in project(engine.state, content, viewer)["stage"]
+        for g in act.notes:
+            assert g.title not in out
+            assert all(n.text not in out for n in g.lines)
