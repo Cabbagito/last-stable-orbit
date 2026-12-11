@@ -308,10 +308,10 @@
 
 # Irena's hidden folder (session 2, deck 7, her room). Optional; it sets up the vault message's "people who don't know
 # they've been sent". The five crew lines match their private briefs (agreed Dec 11). The Seed Trust line is hidden among
-# the others on purpose (Peter, Dec 11). The other lines, the years and the wording are DRAFT. Icon: the plain note for now.
+# the others on purpose (Peter, Dec 11). The other lines, the years and the wording are DRAFT. Icon: knowledge/ui/find_icons_folder.py in the Project files.
 - id: irena-folder
   name: Irena's folder
-  icon: icons/items/note.png
+  icon: icons/items/irena-folder.png
   kind: note
   shelf: clues
   text: |-
