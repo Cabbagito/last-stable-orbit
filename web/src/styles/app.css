@@ -977,3 +977,10 @@ body {
     display: none;
   }
 }
+/* Still portraits (lib/still.ts): a slow laptop keeps the map as reduced motion would, so nothing redraws it unasked */
+.lso-still .amb span, .lso-still .app-hum-street, .lso-still .r7-orbit, .lso-still .app-mk.unseen::before {
+  animation: none !important;
+}
+.lso-still .amb-puff, .lso-still .amb-mote, .lso-still .amb-g.amb-charge {
+  display: none;
+}
