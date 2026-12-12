@@ -23,4 +23,4 @@ COPY --from=web /web/dist /app/web/dist
 EXPOSE 8000
 # No VOLUME line: Railway rejects it. Attach a volume at /data instead (compose does it locally).
 # One worker on purpose: the game state lives in this process.
-CMD ["sh", "-c", "exec uvicorn --factory lso.main:app_factory --host 0.0.0.0 --port ${PORT:-8000} --workers 1 --ws-ping-interval 20 --proxy-headers"]
+CMD ["sh", "-c", "exec uvicorn --factory lso.main:app_factory --host 0.0.0.0 --port ${PORT:-8000} --workers 1 --ws-ping-interval 20 --timeout-keep-alive 300 --proxy-headers"]

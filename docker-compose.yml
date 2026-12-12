@@ -14,7 +14,7 @@ services:
     profiles: [dev]
     build: { context: ., target: app }
     command: >-
-      uvicorn --factory lso.main:app_factory --host 0.0.0.0 --port 8000 --workers 1 --ws-ping-interval 20
+      uvicorn --factory lso.main:app_factory --host 0.0.0.0 --port 8000 --workers 1 --ws-ping-interval 20 --timeout-keep-alive 300
       --reload --reload-dir /app/server/lso --reload-dir /app/content --reload-include *.yaml
     env_file: .env
     volumes:
@@ -42,7 +42,7 @@ services:
     profiles: [sandbox]
     build: { context: ., target: app }
     command: >-
-      uvicorn --factory lso.main:app_factory --host 0.0.0.0 --port 8000 --workers 1 --ws-ping-interval 20
+      uvicorn --factory lso.main:app_factory --host 0.0.0.0 --port 8000 --workers 1 --ws-ping-interval 20 --timeout-keep-alive 300
       --reload --reload-dir /app/server/lso --reload-dir /app/content --reload-include *.yaml
     env_file: .env
     environment: { LSO_SANDBOX: "1", LSO_GM_PASSCODE: "test" }
