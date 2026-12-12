@@ -144,6 +144,7 @@ const PAN_STEP = 0.1
 interface Nudge {
   zoom: number
   pan: [number, number]
+  look: number // the GM's standing zoom (GM › Run), as a factor
 }
 
 /**
@@ -164,7 +165,7 @@ function frame(size: [number, number], map: MapView, pts: [number, number][], ma
   const y0 = pts.length ? Math.min(...ys) - PAD_TOP : 0
   const y1 = pts.length ? Math.max(...ys) + PAD_BOTTOM : H
   const shot = pts.length ? Math.min(max, w / (x1 - x0), clear / (y1 - y0)) : all
-  const zoom = Math.max(all, shot * ZOOM_STEP ** (nudge?.zoom ?? 0))
+  const zoom = Math.max(all, shot * (nudge?.look ?? 1) * ZOOM_STEP ** (nudge?.zoom ?? 0))
   const cx = (x0 + x1) / 2 + ((nudge?.pan[0] ?? 0) * PAN_STEP * w) / zoom
   const cy = (y0 + y1) / 2 + ((nudge?.pan[1] ?? 0) * PAN_STEP * h) / zoom
   const keep = (p: number, view: number, world: number) => (world * zoom >= view ? Math.min(0, Math.max(view - world * zoom, p)) : (view - world * zoom) / 2)
@@ -203,7 +204,8 @@ function TvMap({ map, tokens, view, focus }: { map: MapView; tokens: TokenView[]
   // with a fight on, everyone in it stays in the shot, clear of the turn order
   const party = tokens.filter((t) => t.kind === 'crew' || fighterIn(fight, t.id))
   const close = size[1] / ONE_SPAN
-  const nudge: Nudge = { zoom: view.stage.zoom ?? 0, pan: view.stage.pan ?? [0, 0] }
+  const nudge: Nudge = { zoom: view.stage.zoom ?? 0, pan: view.stage.pan ?? [0, 0], look: (view.stage.look?.zoom ?? 100) / 100 }
+  const chips = (view.stage.look?.chips ?? 100) / 100
   const cam = !size[0]
     ? null
     : rolling
@@ -223,7 +225,7 @@ function TvMap({ map, tokens, view, focus }: { map: MapView; tokens: TokenView[]
             const fighter = c ? undefined : fighterIn(fight, t.id)
             const r = c ? ring(c.hp, c.entropy, 64, 9, c.health, c.entropy_max) : fighter ? hpRing(fighter.hp, fighter.health, t.color, 64, 5) : plainRing(t.color, 64, 5)
             return (
-              <span key={t.id} className={'r3-tok app-fixedtok' + (turn === t.id ? ' app-tokturn' : '')} role="img" aria-label={t.name + (turn === t.id ? ', their turn' : '')} style={{ left: x, top: y, zIndex: Math.round(y), transform: t.size && t.size !== 1 ? `scale(${t.size})` : undefined }}>
+              <span key={t.id} className={'r3-tok app-fixedtok' + (turn === t.id ? ' app-tokturn' : '')} role="img" aria-label={t.name + (turn === t.id ? ', their turn' : '')} style={{ left: x, top: y, zIndex: Math.round(y), transform: (t.size ?? 1) * chips !== 1 ? `scale(${(t.size ?? 1) * chips})` : undefined }}>
                 <span style={{ position: 'absolute', left: '50%', bottom: 0, width: 34, height: 16, marginLeft: -17, borderRadius: '50%', boxSizing: 'border-box', border: `1.5px solid ${t.color}`, background: 'rgba(0,0,0,.35)' }} />
                 <span style={{ position: 'absolute', left: '50%', bottom: 8, width: 1.5, height: 36, marginLeft: -0.75, background: t.color }} />
                 <span className="app-tokhead">

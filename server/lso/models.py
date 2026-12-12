@@ -1132,6 +1132,10 @@ class RollState(Strict):
 CAMERAS = ("crew", "follow", "roller")  # the TV's camera: the whole crew, one of them, or cut to whoever rolls
 CAMERA_ZOOM_MAX = 4  # how many steps the GM can zoom the TV's shot each way
 CAMERA_PAN_MAX = 30  # and move it, each way
+# The GM's standing look for the TV, in percent: how close its shots sit (crew and follow; not the cut to a roller) and
+# how big the chips stand on it. Set live from GM › Run, kept in the save, and untouched by presets.
+TV_ZOOM = (60, 200, 115)  # least, most, default
+TV_CHIPS = (50, 200, 100)
 
 
 class Sound(Strict):
@@ -1321,6 +1325,8 @@ class StageState(Strict):
     follow: str | None = None  # a character, for the "follow" camera
     zoom: int = 0  # the GM's nudge to the shot, in steps closer (or further, below 0)
     pan: tuple[int, int] = (0, 0)  # and steps off its centre, across and down
+    tv_zoom: int = TV_ZOOM[2]  # the GM's standing look, in percent (TV_ZOOM, TV_CHIPS)
+    tv_chips: int = TV_CHIPS[2]
     film: FilmState | None = None
     opening: OpeningState | None = None
     burn: BurnState | None = None

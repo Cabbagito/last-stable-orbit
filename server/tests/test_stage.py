@@ -11,7 +11,7 @@ from starlette.websockets import WebSocketDisconnect
 
 from lso.auth import COOKIE, Viewer
 from lso.commands import FILM_LEAD, CommandError, handle
-from lso.models import CAMERA_PAN_MAX, CAMERA_ZOOM_MAX
+from lso.models import CAMERA_PAN_MAX, CAMERA_ZOOM_MAX, TV_CHIPS, TV_ZOOM
 from lso.config import ROOT
 from conftest import place_dax
 from lso.content import load_content
@@ -578,3 +578,22 @@ async def test_a_new_shot_clears_the_nudge_and_players_never_get_it(engine, cont
     await ok(engine, GM, "gm.stage.nudge", {"y": 1})
     await ok(engine, GM, "gm.stage.camera", {"camera": "crew"})  # a new kind of shot: plain again
     assert (engine.state.stage.zoom, engine.state.stage.pan) == (0, (0, 0))
+
+
+@pytest.mark.asyncio
+async def test_the_gm_sets_the_tvs_standing_look_and_it_outlasts_shots_and_presets(engine, content):
+    look = lambda v: project(engine.state, content, v)["stage"].get("look")  # noqa: E731
+    assert look(STAGE) == {"zoom": TV_ZOOM[2], "chips": TV_CHIPS[2]}
+    await ok(engine, GM, "gm.stage.look", {"zoom": 140})
+    await ok(engine, GM, "gm.stage.look", {"chips": 80})
+    assert look(STAGE) == look(GM) == {"zoom": 140, "chips": 80}
+    assert look(TALLY) is None
+    await ok(engine, GM, "gm.stage.camera", {"camera": "follow", "follow": "ves"})
+    await ok(engine, GM, "gm.world.load_preset", {"preset": "session-1-night"})
+    assert (engine.state.stage.tv_zoom, engine.state.stage.tv_chips) == (140, 80)
+    assert handle(GM, engine.state, content, "gm.stage.look", {"zoom": 140}) == []
+    for bad in ({"zoom": TV_ZOOM[1] + 1}, {"chips": TV_CHIPS[0] - 1}, {"zoom": 1.5}):
+        with pytest.raises(CommandError):
+            handle(GM, engine.state, content, "gm.stage.look", bad)
+    with pytest.raises(CommandError):
+        handle(TALLY, engine.state, content, "gm.stage.look", {"zoom": 100})

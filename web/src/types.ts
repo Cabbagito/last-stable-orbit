@@ -429,6 +429,7 @@ export interface StageView {
   follow: string | null
   zoom?: number // the TV and the GM: the GM's nudge to the shot, in steps
   pan?: [number, number]
+  look?: { zoom: number; chips: number } // the TV and the GM: the GM's standing zoom and chip size, in percent
   film: FilmView | null
   opening?: OpeningView | null // the TV and the GM
   opening_film?: { name: string; sub: string; still: string; length: number } // GM only

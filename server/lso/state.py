@@ -265,6 +265,8 @@ def apply(state: GameState, seq: int, ev_type: str, data: dict) -> GameState:
             s.stage.zoom = 0
         s.stage.pan = (0, 0)
         s.stage.camera, s.stage.follow = data["camera"], data.get("follow")
+    elif ev_type == "stage.look_set":
+        s.stage.tv_zoom, s.stage.tv_chips = int(data["zoom"]), int(data["chips"])
     elif ev_type == "stage.nudged":
         s.stage.zoom, s.stage.pan = data["zoom"], tuple(data["pan"])
     elif ev_type == "stage.sound_played":

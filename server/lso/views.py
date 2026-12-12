@@ -488,7 +488,7 @@ def _stage_view(state: GameState, content: Content, viewer: Viewer, online: froz
     secret = bool(followed and followed.hidden and not viewer.is_gm)  # never who, if the camera is on someone hidden
     out: dict = {"camera": st.camera, "follow": None if secret else st.follow, "film": None}
     if viewer.is_gm or viewer.is_stage:
-        out |= {"zoom": st.zoom, "pan": list(st.pan)}
+        out |= {"zoom": st.zoom, "pan": list(st.pan), "look": {"zoom": st.tv_zoom, "chips": st.tv_chips}}
     if join and (viewer.is_gm or viewer.is_stage):  # the wifi password: never on a player's feed
         out["join"] = join | {"show": st.join}
     f, game = st.film, content.opening

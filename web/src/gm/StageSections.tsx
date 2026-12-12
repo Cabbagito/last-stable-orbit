@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { serverClock } from '../net/clock'
 import { bareUrl } from '../stage/JoinCard'
 import { gmRun } from '../store/game'
@@ -206,6 +206,7 @@ export function TvSection({ view }: { view: View }) {
         </div>
       )}
       <div className="r10-hint">{camLine}</div>
+      {view.stage.look && <TvLook look={view.stage.look} />}
       {join && (
         <button type="button" role="switch" aria-checked={join.show} className={'gx-sw' + (join.show ? ' on' : '')} disabled={busy} onClick={() => void gmRun('gm.stage.join', { show: !join.show })}>
           <span className="gx-swt">
@@ -218,5 +219,37 @@ export function TvSection({ view }: { view: View }) {
         </button>
       )}
     </section>
+  )
+}
+
+const LOOK = [
+  ['zoom', 'Zoom', 60, 200],
+  ['chips', 'Chips', 50, 200],
+] as const
+
+/** The TV's standing zoom and chip size, in percent, moved live; the server keeps them in the save. */
+function TvLook({ look }: { look: { zoom: number; chips: number } }) {
+  // the slider shows where the hand has it, not the server's answer to a moment ago: that would tug it back mid-drag
+  const [here, setHere] = useState(look)
+  const moved = useRef(0)
+  const { zoom, chips } = look
+  useEffect(() => {
+    if (Date.now() - moved.current > 600) setHere({ zoom, chips })
+  }, [zoom, chips])
+  const turn = (key: 'zoom' | 'chips', v: number) => {
+    moved.current = Date.now()
+    setHere((h) => ({ ...h, [key]: v }))
+    void gmRun('gm.stage.look', { [key]: v })
+  }
+  return (
+    <div className="gx-tvlook" role="group" aria-label="The TV's look">
+      {LOOK.map(([key, name, min, max]) => (
+        <label key={key} className="gx-tvlk">
+          <span className="r5-sec">{name}</span>
+          <input type="range" min={min} max={max} step={5} value={here[key]} onChange={(e) => turn(key, Number(e.target.value))} />
+          <span className="gx-tvlkv">{here[key]}%</span>
+        </label>
+      ))}
+    </div>
   )
 }

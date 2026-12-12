@@ -11,7 +11,7 @@ import random
 from . import rules, rush, sheet
 from .auth import Viewer
 from .content import Content
-from .models import STATION_STATES, VOLUME_MAX, RaceLook, BURN_COST, CAMERA_PAN_MAX, CAMERA_ZOOM_MAX, CAMERAS, COUNT_MAX, DIE_SIDES, ENTROPY_CAP, HEALTH_CAP, STATS, GameState, InvEntry, RollState, SlotBank, SlotSeat, TokenState
+from .models import STATION_STATES, VOLUME_MAX, RaceLook, BURN_COST, CAMERA_PAN_MAX, CAMERA_ZOOM_MAX, CAMERAS, TV_CHIPS, TV_ZOOM, COUNT_MAX, DIE_SIDES, ENTROPY_CAP, HEALTH_CAP, STATS, GameState, InvEntry, RollState, SlotBank, SlotSeat, TokenState
 from .state import state_from_preset
 from .views import viewer_map
 
@@ -385,6 +385,16 @@ def _stepped(value: int, args: dict, key: str, most: int) -> int:
 
 def _gm_stage(state: GameState, content: Content, kind: str, args: dict, now: float) -> Events:
     """Films and the TV. A film can't be stopped once it starts, so nothing here touches one that's playing."""
+    if kind == "gm.stage.look":  # the TV's standing zoom and chip size, in percent: fine to move under a film
+        st = state.stage
+        zoom = _int(args, "zoom") if "zoom" in args else st.tv_zoom
+        chips = _int(args, "chips") if "chips" in args else st.tv_chips
+        if not TV_ZOOM[0] <= zoom <= TV_ZOOM[1]:
+            raise _invalid(f"zoom must be {TV_ZOOM[0]}..{TV_ZOOM[1]}")
+        if not TV_CHIPS[0] <= chips <= TV_CHIPS[1]:
+            raise _invalid(f"chips must be {TV_CHIPS[0]}..{TV_CHIPS[1]}")
+        return [] if (zoom, chips) == (st.tv_zoom, st.tv_chips) else [("stage.look_set", {"zoom": zoom, "chips": chips})]
+
     if kind == "gm.film.play":
         cue = content.cutscenes.get(_str(args, "cue"))
         if not cue:
