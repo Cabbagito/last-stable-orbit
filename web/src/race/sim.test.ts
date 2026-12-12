@@ -21,7 +21,8 @@ describe('the race is the prototype', () => {
 
 // A grid to measure the balance on: the best-prepared bot (tight, a quick fuel, a perfect launch), one with a loose
 // wheel, and three house bots. With the prototype's constants over many races the best wins about 42%, each house bot
-// about 16% and the loose wheel about 9.5%; in the final the best-prepared player beats CSAT-1 about 66% of the time.
+// about 16% and the loose wheel about 9.5%. In the final, with the prototype's CSAT-1 (fuel 1.0), the best-prepared player won about 66% of the time;
+// content/race.yaml has slowed it to 0.92 since session 1, so that's about 80% now, and a stock bot about 69%.
 // (The brief's rough 36 / 15 / 8 / 60 came from a grid that isn't written down; the code is the prototype's exactly.)
 const grid: Entry[] = [
   { id: 'best', name: 'STAT', color: '#a8f4c4', grip: 1.15, fuel: 1.02, launch: 1 },
@@ -30,7 +31,7 @@ const grid: Entry[] = [
   { id: 'house1', name: 'UNIT 9', color: '#e6e8f0', grip: 1, fuel: 1, launch: 0.6 },
   { id: 'house2', name: 'BIG SCRUB', color: '#c6e84e', grip: 1, fuel: 1, launch: 0.6 },
 ]
-const CSAT: Entry = { id: 'csat', name: 'CSAT-1', color: '#f4ecd4', csat: true, grip: 1.2, fuel: 1, launch: 0.7 }
+const CSAT: Entry = { id: 'csat', name: 'CSAT-1', color: '#f4ecd4', csat: true, grip: 1.2, fuel: 0.92, launch: 0.7 } // content/race.yaml's csat
 
 function wins(entries: Entry[], laps: number, final: boolean, n: number) {
   const won: Record<string, number> = {}
@@ -57,10 +58,14 @@ describe('the balance, as tuned', () => {
     expect(w.share('loose')).toBeLessThan(0.13)
   })
 
-  it('in the final, a well-prepared player beats CSAT-1 about 66% of the time', () => {
+  it('in the final, a well-prepared player beats CSAT-1 about 80% of the time, and a stock bot about 69%', () => {
     const w = wins([grid[0], CSAT], 3, true, 1500)
-    expect(w.share('best')).toBeGreaterThan(0.6)
-    expect(w.share('best')).toBeLessThan(0.72)
+    expect(w.share('best')).toBeGreaterThan(0.75)
+    expect(w.share('best')).toBeLessThan(0.85)
+    const stock: Entry = { id: 'stock', name: 'MEAN', color: '#8ef6ff', grip: 1, fuel: 1, launch: 0.6 }
+    const s = wins([stock, CSAT], 3, true, 1500)
+    expect(s.share('stock')).toBeGreaterThan(0.63)
+    expect(s.share('stock')).toBeLessThan(0.75)
   })
 
   it('the Satisfaction Cup burned on an otherwise stock bot wins about 65% against four house bots', () => {

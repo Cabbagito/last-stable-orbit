@@ -49,8 +49,10 @@ house:
   - {name: DUSTIN, color: "#5f8dff", look: {spoiler: 1, stripes: 3, wheels: 2, topper: 1, face: 0, paint: 0, lights: 0}}
   - {name: SIR SUDS, color: "#7fb0a8", look: {spoiler: 3, stripes: 0, wheels: 3, topper: 3, face: 3, paint: 0, lights: 0}}
 house_bot: {grip: 1.0, fuel: 1.0, launch: 0.6}
-# The champion, in the final.
-csat: {name: CSAT-1, color: "#f4ecd4", grip: 1.2, fuel: 1.0, launch: 0.7, portrait: portraits/survey-droid.gif}
+# The champion, in the final. Its fuel was the prototype's 1.0 until session 1 (Dec 12), when Tally lost to it: Peter asked
+# for a rematch the crew wins about 75% of the time, so 0.92 (sim.test.ts: a well-prepared bot wins about 80%, a stock one
+# about 69%, and Tally's d20 tune with an ordinary launch and nothing burned about 76%).
+csat: {name: CSAT-1, color: "#f4ecd4", grip: 1.2, fuel: 0.92, launch: 0.7, portrait: portraits/survey-droid.gif}
 
 # What each kind of fuel does to the bot. Players never see these, before or after: only the line.
 effects:

@@ -110,7 +110,7 @@ def test_the_numbers_are_the_prototypes(g):
     assert [(r.name, r.launch, r.below) for r in g.revs] == [("SLUGGISH", 0.2, 0.5), ("CLEAN", 0.6, 0.78), ("PERFECT", 1, 0.88), ("STALLED", -1, None)]
     assert [h.name for h in g.house] == ["MOPSY", "UNIT 9", "BIG SCRUB", "DUSTIN", "SIR SUDS"]
     assert (g.house_bot.grip, g.house_bot.fuel, g.house_bot.launch) == (1, 1, 0.6)
-    assert (g.csat.grip, g.csat.fuel, g.csat.launch) == (1.2, 1, 0.7)
+    assert (g.csat.grip, g.csat.fuel, g.csat.launch) == (1.2, 0.92, 0.7)  # fuel slowed from 1 after session 1
     fx = {k: v.model_dump(exclude_defaults=True) for k, v in g.effects.items()}
     assert fx == {"fast2": {"fuel": 1.02}, "fast": {"fuel": 1.012}, "slow": {"fuel": 0.99}, "grip": {"grip": 0.1}, "loose": {"grip": -0.15},
                   "chaos": {"chaos": True}, "stink": {"stink": True}, "cup": {"fuel": 1.08}, "none": {}}  # cup: sim.test.ts checks 1.08

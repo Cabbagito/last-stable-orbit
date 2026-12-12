@@ -4,6 +4,7 @@ Companion web app for Peter's sci-fi tabletop campaign. The plan, with what's do
 
 ## Sources of truth
 
+- **What's been played:** `docs/sessions/`, one recap per session (what happened, where everyone stands, open threads). Read the newest before prepping or running the next one.
 - **Story, world and rules:** the live Campaign Bible (https://claude.ai/artifact/M1yC81nP1if8VLKYnviCHp). Read it with the Docs tools, and never copy it back into the repo.
 - **UI:** `design/reference/ui/R6.dc.html`, the latest round ("Meridian, ruled", modified from round 4's Meridian). Always build from the latest round.
 - **Login:** the LSO — Login canvas (https://claude.ai/artifact/4g3KqSFUoZfMkfWbDmqM1e), board B, "The wall". Board A was the other direction and isn't built.
