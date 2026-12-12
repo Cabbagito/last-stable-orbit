@@ -6,9 +6,11 @@ type Wave = OscillatorType
 
 export class RollSound {
   private ac: AudioContext | null = null
-  private out: AudioNode | null = null
-  private master: GainNode | null = null
-  private gain = 1
+  private out: AudioNode | null = null // the rolls
+  private clipOut: AudioNode | null = null // the deck's clips: pads, flares, the sounds that play by themselves
+  private rollGain: GainNode | null = null
+  private clipGain: GainNode | null = null
+  private gains = { effects: 1, rolls: 1 }
   private noise: AudioBuffer | null = null
 
   /** The context the start click unlocked: the opening plays through it too. */
@@ -25,21 +27,27 @@ export class RollSound {
     const d = n.getChannelData(0)
     for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1
     this.noise = n
-    const comp = ac.createDynamicsCompressor()
-    const master = ac.createGain()
-    master.gain.value = this.gain
-    comp.connect(master)
-    master.connect(ac.destination)
-    this.out = comp
-    this.master = master
+    // each through its own compressor, then its own slider: a gain after the compressor turns it down exactly
+    const chain = (g0: number): [DynamicsCompressorNode, GainNode] => {
+      const comp = ac.createDynamicsCompressor()
+      const g = ac.createGain()
+      g.gain.value = g0
+      comp.connect(g)
+      g.connect(ac.destination)
+      return [comp, g]
+    }
+    ;[this.out, this.rollGain] = chain(this.gains.rolls)
+    ;[this.clipOut, this.clipGain] = chain(this.gains.effects)
     this.ac = ac
     void ac.resume()
   }
 
-  /** The Sound deck slider, as a gain: rolls, pads, flares and the sounds that play by themselves all go through it. */
-  volume(g: number) {
-    this.gain = g
-    if (this.ac && this.master) this.master.gain.setTargetAtTime(g, this.ac.currentTime, 0.05)
+  /** The Sound deck's sliders, as gains: `effects` for the clips, `rolls` for the dice. */
+  volume(effects: number, rolls: number) {
+    this.gains = { effects, rolls }
+    if (!this.ac) return
+    this.clipGain?.gain.setTargetAtTime(effects, this.ac.currentTime, 0.05)
+    this.rollGain?.gain.setTargetAtTime(rolls, this.ac.currentTime, 0.05)
   }
 
   close() {
@@ -57,7 +65,7 @@ export class RollSound {
     if (!this.ac) return
     const s = this.ac.createBufferSource()
     s.buffer = buffer
-    s.connect(this.out!)
+    s.connect(this.clipOut!)
     s.start(this.ac.currentTime + Math.max(0, delay))
   }
 

@@ -39,7 +39,7 @@ export function FilmPlayer({ src, film, sound, hard = false, hold = false }: { s
   const ends = film?.ends ?? 0
   const preview = useGame((s) => s.preview)
   const open = !!useLingering(active ? src : null) // the <video> exists while the film plays and while it fades away
-  const gain = useTvGain()
+  const gain = useTvGain('films')
   const gainRef = useRef(gain)
   gainRef.current = gain
 

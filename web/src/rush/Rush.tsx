@@ -216,7 +216,7 @@ export function TvRush({ sound }: { sound: RollSound | null }) {
   const now = r ? shiftNow(r, [], r.start) : null
   const ac = sound?.context ?? null
   const audio = useMemo(() => (ac ? new TvAudio(ac) : null), [ac])
-  const gain = useTvGain()
+  const gain = useTvGain('minigames')
   useEffect(() => audio?.volume(gain), [audio, gain]) // the Sound deck slider is the TV's volume
   const heard = useRef<{ id: string; keys: Set<string> } | null>(null)
   const song = useRef<string | null>(null)

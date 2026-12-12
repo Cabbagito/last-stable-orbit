@@ -15,8 +15,9 @@ export function TvSounds({ sound }: { sound: RollSound | null }) {
   const decoded = useRef(new Map<string, Promise<AudioBuffer | null>>())
   const since = useRef(serverClock.now() / 1000)
   const done = useRef(new Set<string>())
-  const gain = useTvGain()
-  useEffect(() => sound?.volume(gain), [sound, gain]) // the slider: the rolls go through the same sound, so they follow it too
+  const effects = useTvGain('effects')
+  const rolls = useTvGain('rolls')
+  useEffect(() => sound?.volume(effects, rolls), [sound, effects, rolls]) // the deck's sliders: the rolls play through this sound too
 
   useEffect(() => {
     if (!sound) {

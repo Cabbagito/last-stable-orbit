@@ -275,6 +275,8 @@ def apply(state: GameState, seq: int, ev_type: str, data: dict) -> GameState:
         s.stage.music = MusicState.model_validate(data) if data.get("track") else None
     elif ev_type == "stage.volume_set":
         s.stage.volume = int(data["volume"])
+    elif ev_type == "stage.mix_set":
+        s.stage.mix = {**s.stage.mix, data["channel"]: int(data["volume"])}
     elif ev_type == "stage.join_set":
         s.stage.join = data["show"]
     elif ev_type == "fight.started":

@@ -50,7 +50,7 @@ from __future__ import annotations
 from . import rules, sheet
 from .auth import Viewer
 from .content import Content
-from .models import STATION_STATES, GameState, RollState
+from .models import MIX_CHANNELS, STATION_STATES, VOLUME_MAX, GameState, RollState
 
 ASSET_PREFIX = "/assets/"
 
@@ -566,6 +566,8 @@ def _stage_view(state: GameState, content: Content, viewer: Viewer, online: froz
         }
     tracks = content.deck.tracks
     playing = st.music if st.music and st.music.track in tracks else None  # a track the content has since lost is silence
+    if viewer.is_gm or viewer.is_stage:
+        out["mix"] = {ch: st.mix.get(ch, VOLUME_MAX) for ch in MIX_CHANNELS}
     if viewer.is_gm:
         out["music"] = {"track": playing.track if playing else None, "volume": st.volume}
     if viewer.is_stage:

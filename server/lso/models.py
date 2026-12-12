@@ -1220,6 +1220,8 @@ class SoundDeck(Strict):
 
 VOLUME_MAX = 10  # the deck's music volume goes 0..10
 VOLUME_DEFAULT = 8
+# The deck's mix: one more slider per kind of sound, under the master. A channel not set is at VOLUME_MAX.
+MIX_CHANNELS = ("music", "films", "effects", "rolls", "minigames")
 
 
 class SoundPlayed(Strict):
@@ -1336,6 +1338,7 @@ class StageState(Strict):
     sounds: list[SoundPlayed] = []  # the last few sounds, for the TV
     music: MusicState | None = None  # the deck's music, for the TV
     volume: int = VOLUME_DEFAULT  # and how loud, 0..VOLUME_MAX
+    mix: dict[str, int] = {}  # each kind of sound's own level under it (MIX_CHANNELS), 0..VOLUME_MAX
     run_at: str | None = None  # the run sheet row the GM last pressed (a RunStep's id): "you are here"
 
 

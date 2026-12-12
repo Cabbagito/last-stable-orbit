@@ -32,7 +32,7 @@ export function TvOpening({ sound }: { sound: RollSound | null }) {
 
   const url = shown?.audio
   const ctx = sound?.context
-  const gain = useTvGain()
+  const gain = useTvGain('films')
   const gainRef = useRef(gain)
   gainRef.current = gain
   useEffect(() => {

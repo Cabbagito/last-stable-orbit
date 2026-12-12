@@ -14,7 +14,7 @@ from lso.commands import ARRIVE_LEAD, FIGHT_MUSIC_LEAD, FILM_LEAD, WON_MUSIC_LEA
 from lso.config import ROOT
 from lso.content import ContentError, load_content
 from lso.engine import Engine
-from lso.models import AUTO_SOUNDS, VOLUME_DEFAULT, GameState, SoundDeck
+from lso.models import AUTO_SOUNDS, MIX_CHANNELS, VOLUME_DEFAULT, VOLUME_MAX, GameState, SoundDeck
 from lso.state import apply
 from lso.store import Store
 from lso.views import project, referenced_assets
@@ -417,3 +417,28 @@ async def test_a_second_fight_keeps_what_the_first_one_interrupted(engine):
     await ok(engine, "gm.fight.start", {"map": "promenade", "tokens": ["hired-gun-2", "guard"], "music": "arcade"})
     m = engine.state.stage.music
     assert (m.track, m.fight, m.back) == ("arcade", "promenade", "aurora")
+
+
+async def test_each_kind_of_sound_has_its_own_level_under_the_master(engine):
+    full = {ch: VOLUME_MAX for ch in MIX_CHANNELS}
+    assert stage(engine, STAGE)["mix"] == full and stage(engine, GM)["mix"] == full and "mix" not in stage(engine, VES)
+    await ok(engine, "gm.music.mix", {"channel": "films", "volume": 4})
+    assert stage(engine, STAGE)["mix"] == {**full, "films": 4} and stage(engine, GM)["mix"]["films"] == 4
+    assert engine.state.stage.volume == VOLUME_DEFAULT  # the master is its own slider
+    for bad in ({"channel": "kazoo", "volume": 3}, {"channel": "films", "volume": 11}, {"channel": "films", "volume": -1}, {"volume": 3}):
+        assert not (await run(engine, GM, "gm.music.mix", bad))["ok"]
+    assert not (await run(engine, STAGE, "gm.music.mix", {"channel": "rolls", "volume": 2}))["ok"]
+    seq = engine.state.seq
+    await ok(engine, "gm.music.mix", {"channel": "films", "volume": 4})
+    await ok(engine, "gm.music.mix", {"channel": "rolls", "volume": 10})  # already there
+    assert engine.state.seq == seq
+    state = GameState()
+    for s, ev_type, data in engine.store.events():
+        state = apply(state, s, ev_type, json.loads(data))
+    assert state.stage.mix == {"films": 4}
+
+
+def test_a_game_saved_before_the_mix_still_loads():
+    old = GameState().model_dump(mode="json")
+    del old["stage"]["mix"]
+    assert GameState.model_validate(old).stage.mix == {}

@@ -11,7 +11,7 @@ import random
 from . import rules, rush, sheet
 from .auth import Viewer
 from .content import Content
-from .models import STATION_STATES, VOLUME_MAX, RaceLook, BURN_COST, CAMERA_PAN_MAX, CAMERA_ZOOM_MAX, CAMERAS, TV_CHIPS, TV_ZOOM, COUNT_MAX, DIE_SIDES, ENTROPY_CAP, HEALTH_CAP, STATS, GameState, InvEntry, RollState, SlotBank, SlotSeat, TokenState
+from .models import MIX_CHANNELS, STATION_STATES, VOLUME_MAX, RaceLook, BURN_COST, CAMERA_PAN_MAX, CAMERA_ZOOM_MAX, CAMERAS, TV_CHIPS, TV_ZOOM, COUNT_MAX, DIE_SIDES, ENTROPY_CAP, HEALTH_CAP, STATS, GameState, InvEntry, RollState, SlotBank, SlotSeat, TokenState
 from .state import state_from_preset
 from .views import viewer_map
 
@@ -1055,6 +1055,14 @@ def _gm_music(state: GameState, content: Content, kind: str, args: dict, now: fl
         if not 0 <= v <= VOLUME_MAX:
             raise _invalid(f"volume must be 0..{VOLUME_MAX}")
         return [] if v == state.stage.volume else [("stage.volume_set", {"volume": v})]
+    if kind == "gm.music.mix":  # one kind of sound's own level, under the master
+        ch = _str(args, "channel")
+        if ch not in MIX_CHANNELS:
+            raise _invalid(f"channel must be one of {', '.join(MIX_CHANNELS)}")
+        v = _int(args, "volume")
+        if not 0 <= v <= VOLUME_MAX:
+            raise _invalid(f"volume must be 0..{VOLUME_MAX}")
+        return [] if v == state.stage.mix.get(ch, VOLUME_MAX) else [("stage.mix_set", {"channel": ch, "volume": v})]
     raise _invalid(f"unknown intent {kind!r}")
 
 

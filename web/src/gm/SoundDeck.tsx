@@ -2,8 +2,46 @@ import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { gmRun, useGame } from '../store/game'
 import { digitLabel, endChord, useKeyHandler, useKeys } from '../keys/registry'
+import type { MixChannel } from '../types'
 
 const TONE = { good: '#5ee08c', great: '#f2b544', bad: '#ff5b4d' } as const
+
+/** The Mix: each kind of sound's own slider, under the master one. */
+const MIX: { ch: MixChannel; name: string }[] = [
+  { ch: 'music', name: 'Music' },
+  { ch: 'films', name: 'Cutscenes & Burns' },
+  { ch: 'effects', name: 'Sound effects' },
+  { ch: 'rolls', name: 'Dice rolls' },
+  { ch: 'minigames', name: 'Minigames' },
+]
+
+/** A 0..10 slider that shows where the hand has it, not the server's answer to a moment ago: that would tug it back mid-drag. */
+function useSlider(server: number | undefined, fallback: number, send: (v: number) => void): [number, (v: number) => void] {
+  const [v, setV] = useState(server ?? fallback)
+  const moved = useRef(0)
+  useEffect(() => {
+    if (server !== undefined && Date.now() - moved.current > 600) setV(server)
+  }, [server])
+  return [
+    v,
+    (x: number) => {
+      moved.current = Date.now()
+      setV(x)
+      send(x)
+    },
+  ]
+}
+
+function MixRow({ ch, name, level }: { ch: MixChannel; name: string; level: number | undefined }) {
+  const [v, turn] = useSlider(level, 10, (x) => void gmRun('gm.music.mix', { channel: ch, volume: x }))
+  return (
+    <label className="sd-mixrow">
+      <span className="sd-mixname">{name}</span>
+      <input type="range" min={0} max={10} step={1} value={v} onChange={(e) => turn(Number(e.target.value))} />
+      <span className="sd-mixval">{v}</span>
+    </label>
+  )
+}
 
 /**
  * The Sound deck (the LSO - Soundboard canvas): one button on the top bar, and a panel down the right edge with
@@ -20,18 +58,10 @@ export function SoundDeck() {
   const [tab, setTab] = useState(0)
   const chord = useKeys((s) => s.chord)
   const keyed = useRef(false) // B opened it, so it closes when B is done
-  // the slider shows where the hand has it, not the server's answer to a moment ago: that would tug it back mid-drag
-  const [vol, setVol] = useState(music?.volume ?? 8)
-  const moved = useRef(0)
-  const serverVol = music?.volume
-  useEffect(() => {
-    if (serverVol !== undefined && Date.now() - moved.current > 600) setVol(serverVol)
-  }, [serverVol])
-  const turn = (v: number) => {
-    moved.current = Date.now()
-    setVol(v)
-    void gmRun('gm.music.volume', { volume: v })
-  }
+  const mix = useGame((s) => s.view?.stage.mix)
+  const [mixing, setMixing] = useState(false)
+  // the master: the whole TV. The Mix under it sets each kind of sound against the others.
+  const [vol, turn] = useSlider(music?.volume, 8, (v) => void gmRun('gm.music.volume', { volume: v }))
 
   useKeyHandler('sound.ready', () => {
     if (!deck) return false
@@ -112,7 +142,7 @@ export function SoundDeck() {
                   <span className="sd-lab">Music</span>
                   <span className="sd-nowname">{now ? now.name : 'Silence'}</span>
                 </div>
-                <label htmlFor="sd-vol" className="sd-lab">
+                <label htmlFor="sd-vol" className="sd-lab" title="The TV's volume: everything it plays">
                   Vol
                 </label>
                 <input
@@ -124,7 +154,17 @@ export function SoundDeck() {
                   value={vol}
                   onChange={(e) => turn(Number(e.target.value))}
                 />
+                <button type="button" className={'sd-mixbtn' + (mixing ? ' on' : '')} aria-expanded={mixing} title="Each kind of sound's own volume" onClick={() => setMixing(!mixing)}>
+                  Mix
+                </button>
               </div>
+              {mixing && (
+                <div className="sd-mix" aria-label="Mix">
+                  {MIX.map((m) => (
+                    <MixRow key={m.ch} ch={m.ch} name={m.name} level={mix?.[m.ch]} />
+                  ))}
+                </div>
+              )}
               {deck.music.map((g) => (
                 <div key={g.id} className="sd-group">
                   <span className="sd-lab">{g.name}</span>

@@ -59,7 +59,7 @@ export function TvRace({ sound }: { sound: RollSound | null }) {
   const [shown, setShown] = useState<Shown | null>(null)
   const ac = sound?.context ?? null
   const audio = useMemo(() => (ac ? new TvAudio(ac) : null), [ac])
-  const gain = useTvGain()
+  const gain = useTvGain('minigames')
   useEffect(() => audio?.volume(gain), [audio, gain]) // the Sound deck slider is the TV's volume
   const ear = useRef<{ id: string; race: Race; lines: number; pops: WeakSet<object>; song: string; phase: Phase | ''; quiet: number; fresh: boolean } | null>(null)
   // the race: built from the seed and the grid, again whenever the grid changes before the lights (a bot gets dressed)

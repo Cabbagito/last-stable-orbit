@@ -419,6 +419,9 @@ export interface MusicView {
   fade?: number // seconds it takes to come in
 }
 
+/** The deck's mix: each kind of sound's own level (0..10), under the master `MusicView.volume`. */
+export type MixChannel = 'music' | 'films' | 'effects' | 'rolls' | 'minigames'
+
 export interface SoundPlayed {
   id: string
   at: number // server time, in seconds
@@ -443,6 +446,7 @@ export interface StageView {
   films?: string[] // the TV only: every film, fetched ahead
   deck?: DeckView // GM only
   music?: MusicView // the GM and the TV
+  mix?: Record<MixChannel, number> // the GM and the TV
   music_files?: Record<string, { src: string; loop_from: number }> // the TV only: every track by id
   sound_files?: Record<string, string> // the TV only: every sound by id, fetched ahead
   sounds?: SoundPlayed[] // the TV only: the last few sounds, each to play at its `at`

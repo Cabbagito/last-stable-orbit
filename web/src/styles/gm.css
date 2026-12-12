@@ -433,6 +433,13 @@
 .sd-nowtxt{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
 .sd-nowname{font-size:16px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sd-now input[type=range]{width:96px;accent-color:#ff4fa3}
+.sd-mixbtn{font-family:'Michroma',sans-serif;font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:#8a8e96;background:none;border:1px solid #2a2d33;border-radius:3px;padding:5px 7px;cursor:pointer}
+.sd-mixbtn:hover,.sd-mixbtn.on{color:#fff;border-color:#ff4fa3}
+.sd-mix{display:flex;flex-direction:column;gap:4px;padding:6px 0 4px}
+.sd-mixrow{display:flex;align-items:center;gap:10px;font-size:12px;color:#c9ccd2}
+.sd-mixname{flex:1;white-space:nowrap}
+.sd-mixrow input[type=range]{width:140px;accent-color:#ff4fa3}
+.sd-mixval{width:16px;text-align:right;font-variant-numeric:tabular-nums;color:#8a8e96}
 .sd-tabs{display:flex;gap:1px;margin:0 -12px}
 .sd-tab{background:#000;border:0;height:36px;padding:0 12px;cursor:pointer;font-family:'Michroma',sans-serif;font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:#b4b8c0}
 .sd-tab:hover{color:#fff}
